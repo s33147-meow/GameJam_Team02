@@ -1,30 +1,49 @@
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class UnitController : MonoBehaviour {
+	public enum HordeState {
+
+	}
+
 	[SerializeField] private GridController m_gridController;
-	public List<Person> peopleUnderControl = new List<Person>();
+	[SerializeField] private List<Person> m_peopleUnderControl = new List<Person>();
+
+	[SerializeField] private float m_rebuildInterval;
+	private float m_untilNextRebuild;
 
 	public GridDebug s;
 
-	private void Update() {
-		if (UnityEngine.InputSystem.Keyboard.current.kKey.wasPressedThisFrame) {
-			var worldPos = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
-			SendAttack(worldPos);
-			s.DrawFlowField();
-		}
-	}
-
-
 	public void FixedUpdate() {
-		if(m_gridController.CurrentFlowField == null) { return; }
+		m_untilNextRebuild -= Time.fixedDeltaTime;
 
-		foreach (var person in peopleUnderControl) {
+		if(m_untilNextRebuild < 0) {
+			SetFollow(Game.Player.transform.position);
+			m_untilNextRebuild = m_rebuildInterval;
+		}
+
+		if(m_gridController.CurrentFlowField == null) {
+			return;
+		}
+
+		foreach (var person in m_peopleUnderControl) {
 			var cellBelow = m_gridController.CurrentFlowField.GetCellAtPositionFromWorldPosition(person.transform.position);
 			var moveDirection = new Vector3(cellBelow.bestDirection.Vector.x,  cellBelow.bestDirection.Vector.y);
 			person.Move(moveDirection);
 		}
+	}
+
+	private void SetFollow(Vector2 followPosition) {
+		var target = m_gridController.CurrentFlowField.GetCellAtPositionFromWorldPosition(followPosition);
+
+		m_gridController.CurrentFlowField.CreateIntegrationField(target);
+		m_gridController.CurrentFlowField.CreateFlowField();
+
+		foreach (var person in m_peopleUnderControl) {
+			person.SwitchState(PersonState.FOLLOWING);
+		}
+
+		if(s != null) s.DrawFlowField();
 	}
 
 	public void SendAttack(Vector2 attackPosition) {
@@ -32,7 +51,7 @@ public class UnitController : MonoBehaviour {
 		m_gridController.CurrentFlowField.CreateIntegrationField(cellToAttack);
 		m_gridController.CurrentFlowField.CreateFlowField();
 
-		foreach (var person in peopleUnderControl) {
+		foreach (var person in m_peopleUnderControl) {
 			person.SwitchState(PersonState.ATTACKING);
 		}
 

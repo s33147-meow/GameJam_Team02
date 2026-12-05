@@ -1,4 +1,3 @@
-using LitMotion;
 using UnityEngine;
 
 
@@ -10,43 +9,42 @@ public enum PersonState {
 
 
 public class Person : MonoBehaviour {
-	public LayerMask enemy_layer;
+    [SerializeField] private Rigidbody2D m_rb;
+    [SerializeField] private SpriteRenderer m_spriteRenderer;
+	[SerializeField] private LayerMask m_enemyLayer;
 
-	[Header("Stats")]
-	[SerializeField] private float moveSpeed = 5f;
-    public float MoveSpeed => moveSpeed;
+    public float MoveSpeed => m_moveSpeed;
+	[SerializeField] private float m_moveSpeed = 5f;
+    [SerializeField] private int m_damageAttack = 10;
+    [SerializeField] private float m_attackSpeed = 1f;
+    [SerializeField] private float m_attackRange = 0.2f;
 
-    [SerializeField] private int damageAttack = 10;
-    [SerializeField] private float attackSpeed = 1f;
-    [SerializeField] private float attackRange = 0.2f;
-    private float attackTimer = 0f;
+    private float m_attackTimer = 0f;
     private bool m_attackOnCooldown = false;
-    [SerializeField] private SpriteRenderer spriteRenderer;
+
     public PersonState personState = PersonState.CALM;
-    [SerializeField] private Rigidbody2D mRigidBody;
 
     public void Start() {
 	    SwitchState(PersonState.FOLLOWING);
     }
 
     public void Move(Vector3 direction) {
-	    mRigidBody.linearVelocity = direction * MoveSpeed;
-
-		Debug.Log($"{gameObject.name} is gonna move {direction}");
+	    m_rb.linearVelocity = direction * MoveSpeed;
     }
 
 
     public void SwitchState(PersonState state) {
 	    switch (state) {
 		    case PersonState.CALM:
-			    spriteRenderer.color = Color.white;
+			    m_spriteRenderer.color = Color.white;
 			    break;
+
 		    case PersonState.FOLLOWING:
-			    spriteRenderer.color = Color.blue;
+			    m_spriteRenderer.color = Color.blue;
 			    break;
 
 		    case PersonState.ATTACKING:
-			    spriteRenderer.color = Color.red;
+			    m_spriteRenderer.color = Color.red;
 			    break;
 
 	    }
@@ -58,9 +56,9 @@ public class Person : MonoBehaviour {
 		    Attack();
 	    }
 
-	    if (attackTimer >= 0) {
-		    attackTimer -= Time.fixedDeltaTime;
-		    if (attackTimer <= 0) {
+	    if (m_attackTimer >= 0) {
+		    m_attackTimer -= Time.fixedDeltaTime;
+		    if (m_attackTimer <= 0) {
 			    m_attackOnCooldown = false;
 		    }
 	    }
@@ -74,12 +72,12 @@ public class Person : MonoBehaviour {
 		    return;
 	    }
 
-	    var collider = Physics2D.OverlapCircle(transform.position, attackRange, enemy_layer);
+	    var collider = Physics2D.OverlapCircle(transform.position, m_attackRange, m_enemyLayer);
 
 	    if (collider != null) {
 		    if (collider.gameObject.TryGetComponent<BreakableObject>(out BreakableObject breakableObject)) {
-			    breakableObject.TakeDamage(damageAttack);
-			    attackTimer = attackSpeed;
+			    breakableObject.TakeDamage(m_damageAttack);
+			    m_attackTimer = m_attackSpeed;
 			    m_attackOnCooldown = true;
 		    }
 	    }

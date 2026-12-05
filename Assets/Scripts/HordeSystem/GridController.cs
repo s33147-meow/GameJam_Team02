@@ -11,8 +11,7 @@ public class GridController : MonoBehaviour {
 	private void InitializeFlowField() {
 		CurrentFlowField = new FlowField(m_cellSize, m_gridSize, m_obstacleMask);
 		CurrentFlowField.CreateGrid();
-		m_debug.SetFlowField(CurrentFlowField);
-		Debug.Log(CurrentFlowField);
+		if(m_debug != null) m_debug.SetFlowField(CurrentFlowField);
 	}
 
 	public void Start() {
