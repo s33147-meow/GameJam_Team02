@@ -15,18 +15,23 @@ public class Cell
     {
         mWorldPos = worldPos;
         mGridIndex = gridIndex;
-        m_cost = 1;
-        mBestCost = ushort.MaxValue;
+        ResetCell();
 
         mBestDirection = GridDirection.NONE;
 
 
     }
 
-    public void SetBestDirection(GridDirection direction)
-    {
+    public void SetBestDirection(GridDirection direction) {
 	    mBestDirection = direction;
-	    Debug.Log(direction);
+    }
+
+    public void ResetCell() {
+	    if (m_cost == 0) {
+		    m_cost = 1;
+	    }
+
+	    mBestCost = ushort.MaxValue;
     }
 
     public void IncreaseCost(int value)
