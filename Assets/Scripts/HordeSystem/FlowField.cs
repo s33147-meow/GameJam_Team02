@@ -59,7 +59,15 @@ public class FlowField
     }
 
     public void CreateIntegrationField(Cell destinationCell) {
-	   MFinalDestinationCell = destinationCell;
+
+	    MFinalDestinationCell = destinationCell;
+	    foreach (var cell in Grid)
+	    {
+		   cell.ResetCell();
+	    }
+
+	    MFinalDestinationCell.IncreaseCost(0);
+	    MFinalDestinationCell = destinationCell;
 
 	   Debug.Log("Final Destination: " + MFinalDestinationCell.mWorldPos + " " + MFinalDestinationCell.mGridIndex);
 	   MFinalDestinationCell.IncreaseCost(0);

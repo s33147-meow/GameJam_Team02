@@ -170,4 +170,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Person
   moveSpeed: 5
+  spriteRenderer: {fileID: 2847468841944704913}
+  personState: 0
   mRigidBody: {fileID: 7325488834805318317}
