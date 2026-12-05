@@ -10,8 +10,8 @@ public class Player : MonoBehaviour
 
     void Start()
     {
-       m_playerRigidbody.gravityScale = 0;
-       m_playerInput = Game.PlayerInput;
+        m_playerRigidbody.gravityScale = 0;
+        m_playerInput = Game.PlayerInput;
     }
 
     void Update()
@@ -19,7 +19,8 @@ public class Player : MonoBehaviour
 
     }
 
-    void FixedUpdate(){
+    void FixedUpdate()
+    {
         m_playerRigidbody.linearVelocity = new Vector2(
             m_playerInput.MovementVector.x * m_moveSpeed,
             m_playerInput.MovementVector.y * m_moveSpeed);
