@@ -1,19 +1,32 @@
 using UnityEngine;
 
-public class Cell : MonoBehaviour
+public class Cell
 {
-    public Vector3 m_worldPos;
-    public Vector2Int m_gridIndex;
-    public byte m_cost;
-    public ushort m_bestCost;
+    public Vector3 mWorldPos;
+    public Vector2Int mGridIndex;
+    private byte m_cost;
+    public byte Cost => m_cost;
+    public ushort mBestCost;
 
-    public Cell(Vector3 _worldPos, Vector2Int _gridIndex)
+    public GridDirection mBestDirection;
+
+
+    public Cell(Vector3 worldPos, Vector2Int gridIndex)
     {
-        m_worldPos = _worldPos;
-        m_gridIndex = _gridIndex;
+        mWorldPos = worldPos;
+        mGridIndex = gridIndex;
         m_cost = 1;
-        m_bestCost = ushort.MaxValue;
+        mBestCost = ushort.MaxValue;
 
+        mBestDirection = GridDirection.NONE;
+
+
+    }
+
+    public void SetBestDirection(GridDirection direction)
+    {
+	    mBestDirection = direction;
+	    Debug.Log(direction);
     }
 
     public void IncreaseCost(int value)
@@ -27,6 +40,8 @@ public class Cell : MonoBehaviour
 
        }
     }
+
+
 
 
 
