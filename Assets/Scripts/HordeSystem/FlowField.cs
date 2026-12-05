@@ -63,7 +63,7 @@ public class FlowField
 	    MFinalDestinationCell = destinationCell;
 	    foreach (var cell in Grid)
 	    {
-		   cell.ResetCell();
+			cell.ResetCell();
 	    }
 
 	    MFinalDestinationCell.IncreaseCost(0);
