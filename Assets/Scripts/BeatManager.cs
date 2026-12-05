@@ -2,6 +2,7 @@ using System;
 using SaintsField;
 using SaintsField.Playa;
 using UnityEngine;
+using UnityEngine.Events;
 
 public class BeatManager : MonoBehaviour {
 
@@ -24,6 +25,9 @@ public class BeatManager : MonoBehaviour {
 
 	[SerializeField, ReadOnly] private bool m_isRunning = false;
 	[SerializeField, ReadOnly] private double m_startTime;
+
+	public UnityEvent eventOnBeat;
+	private int m_lastCheckedBeat;
 
 	[ShowInInspector] public double SongTime => Time - m_startTime;
 	[ShowInInspector] public double Time => AudioSettings.dspTime;
@@ -53,6 +57,7 @@ public class BeatManager : MonoBehaviour {
 		m_isRunning = true;
 		m_startTime = AudioSettings.dspTime + 0.1;
 		m_audioSource.PlayScheduled(m_startTime);
+		m_lastCheckedBeat = CurrentBeat;
 	}
 
 	public double BeatToTime(int beat) {
@@ -114,6 +119,11 @@ public class BeatManager : MonoBehaviour {
 	private void Update() {
 		if(!m_isRunning) return;
 		m_beatVisualizer.localScale = Vector2.one * Mathf.Lerp(0.7f, 1f, m_beatVisualizerCurve.Evaluate(1 - (float)(GetTimeFromNearestBeat(Time) / (SecondsPerBeat / 2))));
+
+		if (m_lastCheckedBeat != CurrentBeat) {
+			eventOnBeat.Invoke();
+			m_lastCheckedBeat = CurrentBeat;
+		}
 	}
 
 }
