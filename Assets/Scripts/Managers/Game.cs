@@ -15,10 +15,11 @@ public class Game : MonoBehaviour
 	[SerializeField] private PlayerInput m_playerInput;
 	public static PlayerInput PlayerInput => m_instance.m_playerInput;
 
-	private void Awake()
-	{
-		if (m_instance != null)
-		{
+	[SerializeField] private TextIndicator m_textIndicator;
+	public static TextIndicator TextIndicator => m_instance.m_textIndicator;
+
+	private void Awake() {
+		if (m_instance != null) {
 			Destroy(gameObject);
 			return;
 		}

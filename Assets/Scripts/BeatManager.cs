@@ -13,12 +13,13 @@ public class BeatManager : MonoBehaviour {
 		TooLate
 	}
 
-	[SerializeField] private Transform m_beatVisualizer;
-	[SerializeField] private AudioSource m_audioSource;
-	[SerializeField] private double m_bpm = 133.0;
+	[Layout("Visualizer", ELayout.TitleBox)][SerializeField] private Transform m_beatVisualizer;
+	[Layout("Visualizer", ELayout.TitleBox)] [SerializeField] private AnimationCurve m_beatVisualizerCurve;
 
-	[Layout("Timings", ELayout.TitleBox)]
-	[SerializeField, Range(0, 1)] private float m_okWindow = 0.24f, m_perfectWindow = 0.10f;
+	[Layout("Song", ELayout.TitleBox)] [SerializeField] private AudioSource m_audioSource;
+	[Layout("Song", ELayout.TitleBox)] [SerializeField] private double m_bpm = 133.0;
+
+	[Layout("Timings", ELayout.TitleBox)] [SerializeField, Range(0, 1)] private float m_okWindow = 0.24f, m_perfectWindow = 0.10f;
 
 	[SerializeField, ReadOnly] private bool m_isRunning = false;
 	[SerializeField, ReadOnly] private double m_startTime;
@@ -38,6 +39,12 @@ public class BeatManager : MonoBehaviour {
 
 	private void Start() {
 		GameStart();
+
+#if UNITY_EDITOR
+		Game.PlayerInput.eventCommandDown.AddListener(() => {
+			Game.TextIndicator.Indicate(m_beatVisualizer.transform.position + Vector3.up, GetTimeJudgement().ToString(), 0.3f);
+		});
+#endif
 	}
 
 
@@ -47,7 +54,7 @@ public class BeatManager : MonoBehaviour {
 		m_audioSource.PlayScheduled(m_startTime);
 	}
 
-	public double GetTimeFromBeat(int beat) {
+	public double BeatToTime(int beat) {
 		return beat * SecondsPerBeat + m_startTime;
 	}
 
@@ -65,16 +72,16 @@ public class BeatManager : MonoBehaviour {
 		return beats;
 	}
 
+	private double GetTimeFromBeat(int beat, double at) {
+		double beatTime = BeatToTime(beat);
+		return Math.Abs(at - beatTime);
+	}
+
 	public double GetTimeFromNearestBeat(double at) {
 		int beat = GetNearestBeat(at);
-
 		return Math.Min(
-			Math.Abs(
-				GetTimeFromBeat(beat - 1) - Time
-			),
-			Math.Abs(
-				GetTimeFromBeat(beat) - Time
-			)
+			GetTimeFromBeat(beat - 1, Time),
+			GetTimeFromBeat(beat - 0, Time)
 		);
 	}
 
@@ -87,7 +94,7 @@ public class BeatManager : MonoBehaviour {
 	public TimeJudgement GetTimeJudgement(double time) {
 		double tf = GetTimeFromNearestBeat(time);
 
-		bool late = tf == GetTimeFromBeat(GetNearestBeat(time) - 1);
+		bool late = tf == GetTimeFromBeat(GetNearestBeat(time) - 1, time);
 
 		if(tf < m_perfectWindow * (SecondsPerBeat) / 2) {
 			return TimeJudgement.OnTime;
@@ -105,7 +112,7 @@ public class BeatManager : MonoBehaviour {
 
 	private void Update() {
 		if(!m_isRunning) return;
-		m_beatVisualizer.localScale = Vector2.one * Mathf.Lerp(0.7f, 1f, (float)(GetTimeFromNearestBeat(Time) / (SecondsPerBeat / 2)));
+		m_beatVisualizer.localScale = Vector2.one * Mathf.Lerp(0.7f, 1f, m_beatVisualizerCurve.Evaluate(1 - (float)(GetTimeFromNearestBeat(Time) / (SecondsPerBeat / 2))));
 	}
 
 }
