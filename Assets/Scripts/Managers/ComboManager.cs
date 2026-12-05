@@ -20,7 +20,8 @@ public class ComboManager : MonoBehaviour
 	private int m_lastPlayedBeat;
 
 	private List<InputDirection> m_currentCombo;
-	[ShowInInspector] public int comboSize => m_currentCombo.Count;
+	public List<InputDirection> CurrentComboList => m_currentCombo;
+	[ShowInInspector] private int comboSize => m_currentCombo.Count;
 	[SerializeField] private List<Command> m_allCommands;
 
 	void Start() {
