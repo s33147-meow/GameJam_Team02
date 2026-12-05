@@ -1,10 +1,17 @@
 using System;
-using System.Collections;
 using SaintsField;
 using SaintsField.Playa;
 using UnityEngine;
 
 public class BeatManager : MonoBehaviour {
+
+	public enum TimeJudgement {
+		TooEarly,
+		Early,
+		OnTime,
+		Late,
+		TooLate
+	}
 
 	[SerializeField] private Transform m_beatVisualizer;
 	[SerializeField] private AudioSource m_audioSource;
@@ -69,6 +76,17 @@ public class BeatManager : MonoBehaviour {
 
 	public int GetNearestBeat() => GetNearestBeat(Time);
 	public double GetTimeFromNearestBeat() => GetTimeFromNearestBeat(Time);
+	public bool IsOnTime() => IsOnBeat(Time);
+	public TimeJudgement GetTimeJudgement() => GetTimeJudgement(Time);
+
+
+	public TimeJudgement GetTimeJudgement(double time) {
+		return TimeJudgement.OnTime;
+	}
+
+	public bool IsOnBeat(double time) {
+		return GetTimeJudgement(time) == TimeJudgement.OnTime;
+	}
 
 	private void Update() {
 		if(!m_isRunning) return;
