@@ -15,16 +15,18 @@ public class PlayerInput : MonoBehaviour
 	[Header("Commands")]
 	private InputAction m_commandLeft;
 	public UnityEvent eventCommandLeft;
+
 	private InputAction m_commandUp;
 	public UnityEvent eventCommandUp;
+
 	private InputAction m_commandDown;
 	public UnityEvent eventCommandDown;
+
 	private InputAction m_commandRight;
 	public UnityEvent eventCommandRight;
 
 
-	private void Start()
-	{
+	private void Start() {
 		m_moveInput = m_inputActionAsset["Move"];
 
 		m_commandLeft = m_inputActionAsset["CommandLeft"];
@@ -33,30 +35,27 @@ public class PlayerInput : MonoBehaviour
 		m_commandRight = m_inputActionAsset["CommandRight"];
 	}
 
-	private void Update()
-	{
+	private void Update() {
 		m_movementVector = m_moveInput.ReadValue<Vector2>();
 
-		if (m_commandLeft.WasPressedThisFrame())
-		{
+		if (m_commandLeft.WasPressedThisFrame()) {
 			eventCommandLeft.Invoke();
 			//UnityEngine.Debug.Log("H");
 		}
-		if (m_commandUp.WasPressedThisFrame())
-		{
+
+		if (m_commandUp.WasPressedThisFrame()) {
 			eventCommandUp.Invoke();
 			//UnityEngine.Debug.Log("U");
 		}
-		if (m_commandDown.WasPressedThisFrame())
-		{
+
+		if (m_commandDown.WasPressedThisFrame()) {
 			eventCommandDown.Invoke();
 			//UnityEngine.Debug.Log("J");
 		}
-		if (m_commandRight.WasPressedThisFrame())
-		{
+
+		if (m_commandRight.WasPressedThisFrame()) {
 			eventCommandRight.Invoke();
 			//UnityEngine.Debug.Log("K");
 		}
-
 	}
 }
