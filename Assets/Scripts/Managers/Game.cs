@@ -11,6 +11,8 @@ public class Game : MonoBehaviour
 
 	[SerializeField] private BeatManager m_beatManager;
 	public static BeatManager BeatManager => m_instance.m_beatManager;
+	[SerializeField] private ComboManager m_comboManager;
+	public static ComboManager ComboManager => m_instance.m_comboManager;
 
 	[SerializeField] private PlayerInput m_playerInput;
 	public static PlayerInput PlayerInput => m_instance.m_playerInput;

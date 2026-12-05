@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 5333919600296137299}
   - component: {fileID: 137914931021668310}
   - component: {fileID: 636319826603812067}
+  - component: {fileID: 1340115784064404075}
   m_Layer: 0
   m_Name: Managers
   m_TagString: Untagged
@@ -47,6 +48,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game
   m_beatManager: {fileID: 6873529336254115904}
+  m_comboManager: {fileID: 1340115784064404075}
   m_playerInput: {fileID: 636319826603812067}
 --- !u!114 &636319826603812067
 MonoBehaviour:
@@ -64,6 +66,30 @@ MonoBehaviour:
   eventCommandLeft:
     m_PersistentCalls:
       m_Calls: []
+  eventCommandUp:
+    m_PersistentCalls:
+      m_Calls: []
+  eventCommandDown:
+    m_PersistentCalls:
+      m_Calls: []
+  eventCommandRight:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!114 &1340115784064404075
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4238138201670763454}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 856eac6a801a20d4084fd11b0632d5b6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ComboManager
+  m_allCommands:
+  - {fileID: 11400000, guid: 2d4291948cc8b444b85c140bff82781f, type: 2}
+  - {fileID: 11400000, guid: 764159ed9782a674484e3f55edb481ba, type: 2}
 --- !u!1001 &7095658905756447410
 PrefabInstance:
   m_ObjectHideFlags: 0
