@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.Serialization;
 
 public class UnitController : MonoBehaviour {
 	[SerializeField] private GridController m_gridController;

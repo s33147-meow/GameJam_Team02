@@ -636,7 +636,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 447075026924722778, guid: 7e2dd3e5fc1a0b64797c4f0975f065aa, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -2.18
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 447075026924722778, guid: 7e2dd3e5fc1a0b64797c4f0975f065aa, type: 3}
       propertyPath: m_LocalRotation.w
@@ -1176,8 +1176,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GridController
   m_gridSize: {x: 33, y: 60}
-  cellRadius: 0.5
-  s: {fileID: 1611911243}
+  m_cellSize: 0.5
+  m_obstacleMask:
+    serializedVersion: 2
+    m_Bits: 0
+  m_debug: {fileID: 1611911243}
 --- !u!4 &1611911242
 Transform:
   m_ObjectHideFlags: 0
@@ -1202,7 +1205,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 1611911240}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: aa14d90df1b61bb4a8909b29e65bdf08, type: 3}
+  m_Script: {fileID: 11500000, guid: 7914511e67ca62f6f80b878ec7022f99, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GridDebug
   gridController: {fileID: 1611911241}
@@ -1210,9 +1213,9 @@ MonoBehaviour:
   curDisplayType: 1
   ffIcons:
   - {fileID: 10915, guid: 0000000000000000f000000000000000, type: 0}
-  - {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
-  - {fileID: 10911, guid: 0000000000000000f000000000000000, type: 0}
-  - {fileID: 10917, guid: 0000000000000000f000000000000000, type: 0}
+  - {fileID: 21300000, guid: cbaeed03e5416aa4bae23110b63a0c7d, type: 3}
+  - {fileID: 21300000, guid: b533c652136df4744a089524507a44c6, type: 3}
+  - {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
 --- !u!1 &1659578671
 GameObject:
   m_ObjectHideFlags: 0
@@ -1318,11 +1321,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c0cf950db7c5dcb4db1ccb1e85970995, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UnitController
-  mGridController: {fileID: 1611911241}
+  m_gridController: {fileID: 1611911241}
   peopleUnderControl:
-  - {fileID: 2028802255}
   - {fileID: 1601226643}
   - {fileID: 669201553}
+  - {fileID: 2028802255}
   s: {fileID: 1611911243}
 --- !u!4 &1810721569
 Transform:
@@ -1360,11 +1363,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 447075026924722778, guid: 7e2dd3e5fc1a0b64797c4f0975f065aa, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 3.33
+      value: 7.71
       objectReference: {fileID: 0}
     - target: {fileID: 447075026924722778, guid: 7e2dd3e5fc1a0b64797c4f0975f065aa, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 7.58759
+      value: 7.91
       objectReference: {fileID: 0}
     - target: {fileID: 447075026924722778, guid: 7e2dd3e5fc1a0b64797c4f0975f065aa, type: 3}
       propertyPath: m_LocalPosition.z
@@ -1402,6 +1405,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Person
       objectReference: {fileID: 0}
+    - target: {fileID: 1634455030637862789, guid: 7e2dd3e5fc1a0b64797c4f0975f065aa, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2669773610251118576, guid: 7e2dd3e5fc1a0b64797c4f0975f065aa, type: 3}
       propertyPath: attackRange
       value: 0.5
@@ -1428,12 +1435,12 @@ SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 1212135943}
-  - {fileID: 7900628350748438626}
   - {fileID: 1611911242}
   - {fileID: 673393834}
   - {fileID: 1810721569}
   - {fileID: 334127701}
   - {fileID: 23264118}
+  - {fileID: 7900628350748438626}
   - {fileID: 390633310}
   - {fileID: 1419564781}
   - {fileID: 853241026}

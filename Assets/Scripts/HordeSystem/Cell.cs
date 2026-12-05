@@ -26,6 +26,7 @@ public class Cell {
 		    m_cost = 1;
 	    }
 
+		bestDirection = GridDirection.NONE;
 	    bestCost = ushort.MaxValue;
     }
 

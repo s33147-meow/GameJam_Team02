@@ -10,47 +10,34 @@ public enum PersonState {
 
 
 public class Person : MonoBehaviour {
-
-
 	public LayerMask enemy_layer;
 
 	[Header("Stats")]
 	[SerializeField] private float moveSpeed = 5f;
-    public  float MoveSpeed => moveSpeed;
+    public float MoveSpeed => moveSpeed;
 
     [SerializeField] private int damageAttack = 10;
     [SerializeField] private float attackSpeed = 1f;
     [SerializeField] private float attackRange = 0.2f;
-
     private float attackTimer = 0f;
-
     private bool m_attackOnCooldown = false;
-
-
-
     [SerializeField] private SpriteRenderer spriteRenderer;
-
-
-
     public PersonState personState = PersonState.CALM;
-
     [SerializeField] private Rigidbody2D mRigidBody;
 
     public void Start() {
 	    SwitchState(PersonState.FOLLOWING);
-	    
     }
 
-    public void Move(Vector3 direction)
-    {
+    public void Move(Vector3 direction) {
 	    mRigidBody.linearVelocity = direction * MoveSpeed;
+
+		Debug.Log($"{gameObject.name} is gonna move {direction}");
     }
 
 
-    public void SwitchState(PersonState state)
-    {
+    public void SwitchState(PersonState state) {
 	    switch (state) {
-
 		    case PersonState.CALM:
 			    spriteRenderer.color = Color.white;
 			    break;
@@ -63,10 +50,7 @@ public class Person : MonoBehaviour {
 			    break;
 
 	    }
-
-
 	    personState = state;
-
     }
 
     private void FixedUpdate() {
@@ -74,8 +58,7 @@ public class Person : MonoBehaviour {
 		    Attack();
 	    }
 
-	    if (attackTimer >= 0)
-	    {
+	    if (attackTimer >= 0) {
 		    attackTimer -= Time.fixedDeltaTime;
 		    if (attackTimer <= 0) {
 			    m_attackOnCooldown = false;
@@ -85,28 +68,19 @@ public class Person : MonoBehaviour {
     }
 
 
-    private void Attack()
-    {
+    private void Attack() {
 	    Debug.Log("Attack");
 	    if (m_attackOnCooldown) {
 		    return;
 	    }
-	    mRigidBody.linearVelocity = Vector2.zero;
 
-
-	    Collider2D collider = Physics2D.OverlapCircle(transform.position, attackRange,enemy_layer);
+	    var collider = Physics2D.OverlapCircle(transform.position, attackRange, enemy_layer);
 
 	    if (collider != null) {
-
 		    if (collider.gameObject.TryGetComponent<BreakableObject>(out BreakableObject breakableObject)) {
 			    breakableObject.TakeDamage(damageAttack);
-
-
-
 			    attackTimer = attackSpeed;
 			    m_attackOnCooldown = true;
-
-
 		    }
 	    }
     }
