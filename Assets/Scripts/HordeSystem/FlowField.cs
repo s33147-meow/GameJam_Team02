@@ -1,40 +1,27 @@
-using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class FlowField
-{
-    public Cell[,] Grid {get; private set;}
-    public Vector2Int GridSize {get; private set;}
-    public float CellRadius {get; private set;}
+public class FlowField {
+    public Cell[,] Grid { get; private set; }
+    public Vector2Int GridSize { get; private set; }
+    public float CellRadius { get; private set; }
+    public Cell FinalDestinationCell { get; private set; }
+    private float m_cellDiameter;
+	private LayerMask m_obstacleMask;
 
-
-    public Cell MFinalDestinationCell {get; private set;}
-
-    private readonly float m_cellDiameter;
-
-
-    public FlowField(float cellRadius, Vector2Int gridSize)
-    {
+    public FlowField(float cellRadius, Vector2Int gridSize, LayerMask obstacleMask) {
         CellRadius = cellRadius;
-        m_cellDiameter = CellRadius *2f;
         GridSize = gridSize;
-
-        Debug.Log("Cell Radius: " + m_cellDiameter);
-
+        m_cellDiameter = CellRadius * 2f;
+		m_obstacleMask = obstacleMask;
     }
 
     public void CreateGrid() {
 	    Grid = new Cell[GridSize.x, GridSize.y];
 	    for (int x = 0; x < GridSize.x; x++) {
 		    for (int y = 0; y < GridSize.y; y++) {
-
-			    Vector2 cellPos = new Vector2(x * m_cellDiameter +CellRadius,  y * m_cellDiameter +CellRadius);
-			    Grid[x,y] =new Cell(cellPos,new Vector2Int(x,y));
-
-
-
-
+			    var cellPos = new Vector2(x * m_cellDiameter +CellRadius,  y * m_cellDiameter + CellRadius);
+			    Grid[x,y] = new Cell(cellPos, new Vector2Int(x, y));
 		    }
 	    }
 
@@ -42,68 +29,59 @@ public class FlowField
 
     public void CreateCostField() {
 	    Vector3 cellHalfExtents = Vector3.one * CellRadius;
-	    int terrainMask = LayerMask.GetMask("Wall");
-	    foreach (Cell cell in Grid) {
-		    Collider2D[] obstacles = Physics2D.OverlapBoxAll(cell.mWorldPos, cellHalfExtents, 0, terrainMask);
+	    int terrainMask = m_obstacleMask;
 
-
-		    foreach (Collider2D obstacle in obstacles) {
-
-			    if (obstacle.gameObject.layer == LayerMask.NameToLayer("Wall")) {
-				    Debug.Log(obstacle.name);
-				    cell.IncreaseCost(255);
-			    }
-
+	    foreach (var cell in Grid) {
+		    var obstacles = Physics2D.OverlapBoxAll(cell.worldPos, cellHalfExtents, 0, terrainMask);
+		    foreach (var obstacle in obstacles) {
+				cell.SetCost(255);
 		    }
 	    }
     }
 
     public void CreateIntegrationField(Cell destinationCell) {
-
-	    MFinalDestinationCell = destinationCell;
-	    foreach (var cell in Grid)
-	    {
+	    FinalDestinationCell = destinationCell;
+	    foreach (var cell in Grid) {
 			cell.ResetCell();
 	    }
 
-	    MFinalDestinationCell.IncreaseCost(0);
-	    MFinalDestinationCell = destinationCell;
+	    FinalDestinationCell.SetCost(0);
+	    FinalDestinationCell = destinationCell;
 
-	   Debug.Log("Final Destination: " + MFinalDestinationCell.mWorldPos + " " + MFinalDestinationCell.mGridIndex);
-	   MFinalDestinationCell.IncreaseCost(0);
-	   MFinalDestinationCell.mBestCost = 0;
+		// Debug.Log("Final Destination: " + FinalDestinationCell.worldPos + " " + FinalDestinationCell.gridIndex);
+		FinalDestinationCell.SetCost(0);
+		FinalDestinationCell.bestCost = 0;
 
-	   Queue<Cell> cellsToCheck = new Queue<Cell>();
+		var cellsToCheck = new Queue<Cell>();
 
-	   cellsToCheck.Enqueue(MFinalDestinationCell);
+		cellsToCheck.Enqueue(FinalDestinationCell);
 
-	   while (cellsToCheck.Count > 0) {
-		   Cell curCell = cellsToCheck.Dequeue();
-		  List<Cell> neighbours =  GetNeighborCells(curCell.mGridIndex, GridDirection.CARDINAL_DIRECTIONS);
-		  foreach (Cell neighbour in neighbours) {
-			  if(neighbour.Cost == byte.MaxValue) { continue; }
+		while (cellsToCheck.Count > 0) {
+			var curCell = cellsToCheck.Dequeue();
+			var neighbours = GetNeighborCells(curCell.gridIndex, GridDirection.CARDINAL_DIRECTIONS);
 
-			  if (neighbour.Cost + curCell.mBestCost < neighbour.mBestCost) {
-				  neighbour.mBestCost = (ushort)(neighbour.Cost + curCell.mBestCost);
-				  cellsToCheck.Enqueue(neighbour);
-			  }
+			foreach (var neighbour in neighbours) {
+				if(neighbour.Cost == byte.MaxValue) { continue; }
 
-		  }
-	   }
+				if (neighbour.Cost + curCell.bestCost < neighbour.bestCost) {
+					neighbour.bestCost = (ushort)(neighbour.Cost + curCell.bestCost);
+					cellsToCheck.Enqueue(neighbour);
+				}
+			}
+		}
     }
 
 
     public void CreateFlowField() {
-	    foreach (var cell  in Grid) {
-		    List<Cell> neighbours = GetNeighborCells(cell.mGridIndex, GridDirection.ALL_DIRECTIONS);
+	    foreach (var cell in Grid) {
+		    var neighbours = GetNeighborCells(cell.gridIndex, GridDirection.ALL_DIRECTIONS);
 
-		    int bestCost = cell.mBestCost;
+		    int bestCost = cell.bestCost;
 
-		    foreach (Cell neighbour in neighbours) {
-			    if (neighbour.mBestCost < bestCost) {
-				    bestCost = neighbour.mBestCost;
-				    cell.SetBestDirection(GridDirection.GetDirectionFromV2I(neighbour.mGridIndex - cell.mGridIndex));
-
+		    foreach (var neighbour in neighbours) {
+			    if (neighbour.bestCost < bestCost) {
+				    bestCost = neighbour.bestCost;
+				    cell.SetBestDirection(GridDirection.GetDirectionFromV2I(neighbour.gridIndex - cell.gridIndex));
 			    }
 		    }
 	    }
@@ -111,10 +89,9 @@ public class FlowField
 
 
     public List<Cell> GetNeighborCells(Vector2Int cellIndex, List<GridDirection> directions) {
-
-	    List<Cell> neighborCells = new List<Cell>();
+	    var neighborCells = new List<Cell>();
 	    foreach (var curDirection in directions) {
-		    Cell newNeighbor = GetCellAtRelativePosition(cellIndex, curDirection);
+		    var newNeighbor = GetCellAtRelativePosition(cellIndex, curDirection);
 		    if (newNeighbor != null) {
 			    neighborCells.Add(newNeighbor);
 		    }
@@ -122,15 +99,12 @@ public class FlowField
 	    return neighborCells;
     }
 
-    private Cell GetCellAtRelativePosition(Vector2Int originPosition,Vector2Int relativePosition)
-    {
-	    Vector2Int cellPosition = originPosition + relativePosition;
-	    if (IsInside(cellPosition, GridSize.x, GridSize.y))
-	    {
+    public Cell GetCellAtRelativePosition(Vector2Int originPosition,Vector2Int relativePosition) {
+	    var cellPosition = originPosition + relativePosition;
+	    if (IsInside(cellPosition, GridSize.x, GridSize.y)) {
 			return Grid[cellPosition.x, cellPosition.y];
 	    }
 	    return null;
-
     }
 
     private bool IsInside(Vector2Int pos, int maxX, int maxY) {
@@ -148,7 +122,6 @@ public class FlowField
 	    int y = Mathf.Clamp(Mathf.FloorToInt( percentY * GridSize.y), 0, GridSize.y - 1);
 
 	    return Grid[x, y];
-
     }
 
 }

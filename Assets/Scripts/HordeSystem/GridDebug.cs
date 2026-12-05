@@ -1,11 +1,9 @@
 using UnityEditor;
 using UnityEngine;
 
-
 public enum FlowFieldDisplayType { None, AllIcons, DestinationIcon, CostField, IntegrationField };
 
-public class GridDebug : MonoBehaviour
-{
+public class GridDebug : MonoBehaviour {
 	public GridController gridController;
 	public bool displayGrid;
 
@@ -17,20 +15,17 @@ public class GridDebug : MonoBehaviour
 
 	public Sprite[] ffIcons;
 
-	private void Start()
-	{
+	private void Start() {
 		//ffIcons = Resources.LoadAll<Sprite>("Sprites/FFicons");
 	}
 
-	public void SetFlowField(FlowField newFlowField)
-	{
+	public void SetFlowField(FlowField newFlowField) {
 		curFlowField = newFlowField;
 		cellRadius = newFlowField.CellRadius;
 		gridSize = newFlowField.GridSize;
 	}
 
-	public void DrawFlowField()
-	{
+	public void DrawFlowField() {
 		ClearCellDisplay();
 
 		switch (curDisplayType)
@@ -60,7 +55,7 @@ public class GridDebug : MonoBehaviour
 	private void DisplayDestinationCell()
 	{
 		if (curFlowField == null) { return; }
-		DisplayCell(curFlowField.MFinalDestinationCell);
+		DisplayCell(curFlowField.FinalDestinationCell);
 	}
 
 	private void DisplayCell(Cell cell)
@@ -68,7 +63,7 @@ public class GridDebug : MonoBehaviour
 		GameObject iconGO = new GameObject();
 		SpriteRenderer iconSR = iconGO.AddComponent<SpriteRenderer>();
 		iconGO.transform.parent = transform;
-		iconGO.transform.position = cell.mWorldPos;
+		iconGO.transform.position = cell.worldPos;
 
 		if (cell.Cost == 0)
 		{
@@ -82,49 +77,49 @@ public class GridDebug : MonoBehaviour
 			Quaternion newRot = Quaternion.Euler(0, 0, 0);
 			iconGO.transform.rotation = newRot;
 		}
-		else if (cell.mBestDirection == GridDirection.NORTH)
+		else if (cell.bestDirection == GridDirection.NORTH)
 		{
 			iconSR.sprite = ffIcons[0];
 			Quaternion newRot = Quaternion.Euler(0, 0, 180);
 			iconGO.transform.rotation = newRot;
 		}
-		else if (cell.mBestDirection == GridDirection.SOUTH)
+		else if (cell.bestDirection == GridDirection.SOUTH)
 		{
 			iconSR.sprite = ffIcons[0];
 			Quaternion newRot = Quaternion.Euler(0, 0, 0);
 			iconGO.transform.rotation = newRot;
 		}
-		else if (cell.mBestDirection == GridDirection.EAST)
+		else if (cell.bestDirection == GridDirection.EAST)
 		{
 			iconSR.sprite = ffIcons[0];
 			Quaternion newRot = Quaternion.Euler(0,0,  90);
 			iconGO.transform.rotation = newRot;
 		}
-		else if (cell.mBestDirection == GridDirection.WEST)
+		else if (cell.bestDirection == GridDirection.WEST)
 		{
 			iconSR.sprite = ffIcons[0];
 			Quaternion newRot = Quaternion.Euler(0, 0, 270);
 			iconGO.transform.rotation = newRot;
 		}
-		else if (cell.mBestDirection == GridDirection.NORTH_EAST)
+		else if (cell.bestDirection == GridDirection.NORTH_EAST)
 		{
 			iconSR.sprite = ffIcons[0];
 			Quaternion newRot = Quaternion.Euler(0, 0, 135);
 			iconGO.transform.rotation = newRot;
 		}
-		else if (cell.mBestDirection == GridDirection.NORTH_WEST)
+		else if (cell.bestDirection == GridDirection.NORTH_WEST)
 		{
 			iconSR.sprite = ffIcons[0];
 			Quaternion newRot = Quaternion.Euler(0, 0, 225);
 			iconGO.transform.rotation = newRot;
 		}
-		else if (cell.mBestDirection == GridDirection.SOUTH_EAST)
+		else if (cell.bestDirection == GridDirection.SOUTH_EAST)
 		{
 			iconSR.sprite = ffIcons[0];
 			Quaternion newRot = Quaternion.Euler(0, 0, 45);
 			iconGO.transform.rotation = newRot;
 		}
-		else if (cell.mBestDirection == GridDirection.SOUTH_WEST)
+		else if (cell.bestDirection == GridDirection.SOUTH_WEST)
 		{
 			iconSR.sprite = ffIcons[0];
 			Quaternion newRot = Quaternion.Euler(0, 0, 315);
@@ -150,7 +145,7 @@ public class GridDebug : MonoBehaviour
 		{
 			if (curFlowField == null)
 			{
-				DrawGrid(gridController.m_gridSize, Color.yellow, gridController.cellRadius);
+				DrawGrid(gridController.CurrentFlowField.GridSize, Color.yellow, gridController.CurrentFlowField.CellRadius);
 			}
 			else
 			{
@@ -169,7 +164,7 @@ public class GridDebug : MonoBehaviour
 
 				foreach (Cell curCell in curFlowField.Grid)
 				{
-					Handles.Label(curCell.mWorldPos, curCell.Cost.ToString(), style);
+					Handles.Label(curCell.worldPos, curCell.Cost.ToString(), style);
 				}
 				break;
 
@@ -177,7 +172,7 @@ public class GridDebug : MonoBehaviour
 
 				foreach (Cell curCell in curFlowField.Grid)
 				{
-					Handles.Label(curCell.mWorldPos, curCell.mBestCost.ToString(), style);
+					Handles.Label(curCell.worldPos, curCell.bestCost.ToString(), style);
 				}
 				break;
 

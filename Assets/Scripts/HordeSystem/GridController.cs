@@ -1,28 +1,22 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class GridController : MonoBehaviour {
-	public Vector2Int m_gridSize;
-	public float cellRadius = 0.5f;
-	public FlowField curFlowField;
+	[SerializeField] private Vector2Int m_gridSize;
+	[SerializeField] public float m_cellSize = 0.5f;
+	[SerializeField] private LayerMask m_obstacleMask;
+	[SerializeField] private GridDebug m_debug;
+	public FlowField CurrentFlowField { get; private set; }
 
-	public GridDebug s;
 
 	private void InitializeFlowField() {
-		curFlowField = new FlowField(cellRadius, m_gridSize);
-		curFlowField.CreateGrid();
-		s.SetFlowField(curFlowField);
-		Debug.Log(curFlowField);
-
-
-
+		CurrentFlowField = new FlowField(m_cellSize, m_gridSize, m_obstacleMask);
+		CurrentFlowField.CreateGrid();
+		m_debug.SetFlowField(CurrentFlowField);
+		Debug.Log(CurrentFlowField);
 	}
 
 	public void Start() {
 		InitializeFlowField();
-		curFlowField.CreateCostField();
+		CurrentFlowField.CreateCostField();
 	}
-
-
-
 }
