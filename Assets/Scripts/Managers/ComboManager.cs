@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using SaintsField.Playa;
 using UnityEngine;
 
 public class ComboManager : MonoBehaviour
@@ -12,18 +13,22 @@ public class ComboManager : MonoBehaviour
 		Down,
 	}
 	private BeatManager m_beatManager;
-	private int m_currentBeat;
-	private int m_lastBeat;
+
+	[SerializeField] private int m_beatMissMargin;
+	[SerializeField] private int m_missedBeats;
+
+	private int m_lastPlayedBeat;
 
 	private List<InputDirection> m_currentCombo;
+	[ShowInInspector] public int comboSize => m_currentCombo.Count;
 	[SerializeField] private List<Command> m_allCommands;
 
 	void Start() {
 		m_beatManager = Game.BeatManager;
+		m_beatManager.eventOnBeat.AddListener(ReactToBeat);
 		m_currentCombo = new List<InputDirection>();
 
-		m_currentBeat = 0;
-		m_lastBeat = -1;
+		m_lastPlayedBeat = -1;
 
 		Game.PlayerInput.eventCommandLeft.AddListener(() => OnCommandPressed(InputDirection.Left));
 		Game.PlayerInput.eventCommandRight.AddListener(() => OnCommandPressed(InputDirection.Right));
@@ -32,18 +37,17 @@ public class ComboManager : MonoBehaviour
 	}
 
 	private void OnCommandPressed(InputDirection direction) {
-		m_currentBeat = m_beatManager.CurrentBeat;
-		if (m_beatManager.IsOnTime() && m_currentBeat != m_lastBeat) {
-			Debug.Log(m_currentBeat+": "+direction);
+		m_missedBeats = 0;
+		if (m_beatManager.IsOnTime() && m_lastPlayedBeat != m_beatManager.CurrentBeat) {
+			//Debug.Log(m_currentBeat+": "+direction);
 			m_currentCombo.Add(direction);
 			if (m_currentCombo.Count == 4) {
 				EvaluateCombo();
 			}
 		} else {
-			Debug.Log("dropped");
 			DropCombo();
 		}
-		m_lastBeat = m_beatManager.CurrentBeat;
+		m_lastPlayedBeat = m_beatManager.CurrentBeat;
 	}
 
 	private void EvaluateCombo() {
@@ -71,7 +75,23 @@ public class ComboManager : MonoBehaviour
 	}
 
 	private void DropCombo() {
+		m_missedBeats = 0;
 		m_currentCombo.Clear();
+
+		Debug.Log("dropped");
 		//TODO:Combo Dropped Event?
+	}
+
+	private void ReactToBeat() {
+		if (m_beatManager.CurrentBeat == m_lastPlayedBeat) {
+			return;
+		}
+
+		if (m_currentCombo.Count != 0) {
+			++m_missedBeats;
+			if (m_missedBeats >= m_beatMissMargin) {
+				DropCombo();
+			}
+		}
 	}
 }
