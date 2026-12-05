@@ -11,12 +11,12 @@ public class Player : MonoBehaviour
     void Start()
     {
        m_playerRigidbody.gravityScale = 0;
-       m_playerInput = Game.Instance.PlayerInput;
+       m_playerInput = Game.PlayerInput;
     }
-    
+
     void Update()
     {
-        
+
     }
 
     void FixedUpdate(){
