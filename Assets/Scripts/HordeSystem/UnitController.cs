@@ -18,7 +18,7 @@ public class UnitController : MonoBehaviour {
 
 
 	public void FixedUpdate() {
-		if(m_gridController.CurrentFlowField == null) { return; }
+			if(m_gridController.CurrentFlowField == null) { return; }
 
 		foreach (var person in peopleUnderControl) {
 			var cellBelow = m_gridController.CurrentFlowField.GetCellAtPositionFromWorldPosition(person.transform.position);
