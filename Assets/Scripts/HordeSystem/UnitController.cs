@@ -5,9 +5,9 @@ using UnityEngine.Serialization;
 public class UnitController : MonoBehaviour
 {
 	[SerializeField] private GridController mGridController;
-	 public List<GameObject> mUnits;
+	 public List<Person> peopleUnderControl = new List<Person>();
 
-	public float moveSpeed;
+	 
 
 
 
@@ -15,11 +15,12 @@ public class UnitController : MonoBehaviour
 	public void FixedUpdate() {
 		if(mGridController.curFlowField == null) {return;}
 
-		foreach (GameObject unit in mUnits) {
-			Cell cellBelow = mGridController.curFlowField.GetCellAtPositionFromWorldPosition(unit.transform.position);
+		foreach (var person in peopleUnderControl) {
+			Cell cellBelow = mGridController.curFlowField.GetCellAtPositionFromWorldPosition(person.transform.position);
 			Vector2 movewDirection = new Vector3(cellBelow.mBestDirection.vector.x,  cellBelow.mBestDirection.vector.y);
-			Rigidbody2D rb = unit.GetComponent<Rigidbody2D>();
-			rb.linearVelocity = movewDirection * moveSpeed;
+			person.Move(movewDirection);
+
+
 
 		}
 	}

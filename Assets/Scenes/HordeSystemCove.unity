@@ -741,8 +741,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UnitController
   mGridController: {fileID: 1611911241}
-  mUnits: []
-  moveSpeed: 3
+  peopleUnderControl: []
 --- !u!4 &1810721569
 Transform:
   m_ObjectHideFlags: 0
