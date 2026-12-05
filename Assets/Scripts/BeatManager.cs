@@ -49,6 +49,7 @@ public class BeatManager : MonoBehaviour {
 	private double GetBeatScore() {
 		int beat = GetNearestBeat(AudioSettings.dspTime);
 
+
 		return Math.Min(
 			Math.Abs((beat + 0) * SecondsPerBeat
 				+ m_startTime - AudioSettings.dspTime
