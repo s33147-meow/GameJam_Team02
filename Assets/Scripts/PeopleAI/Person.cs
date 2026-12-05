@@ -1,14 +1,14 @@
 using UnityEngine;
 
 
-public enum PersonState {
-	CALM,
-	FOLLOWING,
-	ATTACKING,
-}
-
-
 public class Person : MonoBehaviour {
+	public enum PersonState {
+		Calm,
+		Following,
+		Attacking,
+	}
+
+
     [SerializeField] private Rigidbody2D m_rb;
     [SerializeField] private SpriteRenderer m_spriteRenderer;
 	[SerializeField] private LayerMask m_enemyLayer;
@@ -22,10 +22,10 @@ public class Person : MonoBehaviour {
     private float m_attackTimer = 0f;
     private bool m_attackOnCooldown = false;
 
-    public PersonState personState = PersonState.CALM;
+    public PersonState personState = PersonState.Calm;
 
     public void Start() {
-	    SwitchState(PersonState.FOLLOWING);
+	    SwitchState(PersonState.Following);
     }
 
     public void Move(Vector3 direction) {
@@ -35,15 +35,15 @@ public class Person : MonoBehaviour {
 
     public void SwitchState(PersonState state) {
 	    switch (state) {
-		    case PersonState.CALM:
+		    case PersonState.Calm:
 			    m_spriteRenderer.color = Color.white;
 			    break;
 
-		    case PersonState.FOLLOWING:
+		    case PersonState.Following:
 			    m_spriteRenderer.color = Color.blue;
 			    break;
 
-		    case PersonState.ATTACKING:
+		    case PersonState.Attacking:
 			    m_spriteRenderer.color = Color.red;
 			    break;
 
@@ -52,7 +52,7 @@ public class Person : MonoBehaviour {
     }
 
     private void FixedUpdate() {
-	    if (personState == PersonState.ATTACKING) {
+	    if (personState == PersonState.Attacking) {
 		    Attack();
 	    }
 

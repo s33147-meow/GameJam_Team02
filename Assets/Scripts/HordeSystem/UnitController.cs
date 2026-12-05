@@ -1,27 +1,32 @@
 using System.Collections.Generic;
+using SaintsField;
+using SaintsField.Playa;
 using UnityEngine;
 
 public class UnitController : MonoBehaviour {
 	public enum HordeState {
-
+		Following,
+		Attacking
 	}
 
 	[SerializeField] private GridController m_gridController;
 	[SerializeField] private List<Person> m_peopleUnderControl = new List<Person>();
-
+	[SerializeField, ReadOnly] private HordeState m_state;
 	[SerializeField] private float m_rebuildInterval;
 	private float m_untilNextRebuild;
-
 	public GridDebug s;
 
-	public void FixedUpdate() {
-		m_untilNextRebuild -= Time.fixedDeltaTime;
+	[SerializeField, ReadOnly] private BreakableObject m_attacked;
 
-		if(m_untilNextRebuild < 0) {
-			SetFollow(Game.Player.transform.position);
-			m_untilNextRebuild = m_rebuildInterval;
-		}
+	[LayoutStart("Attack", ELayout.TitleBox)]
+	[SerializeField] private float m_attackTime;
+	[SerializeField] private int m_damageBase;
+	[SerializeField] private int m_damagePerPerson;
+	[SerializeField] private float m_damageBaseRate;
+	[SerializeField] private AnimationCurve m_damageRatePerPerson;
 
+
+	private void DoUnitMovement() {
 		if(m_gridController.CurrentFlowField == null) {
 			return;
 		}
@@ -33,6 +38,66 @@ public class UnitController : MonoBehaviour {
 		}
 	}
 
+	private void FixedUpdate() {
+		switch(m_state) {
+			case HordeState.Following: {
+				m_untilNextRebuild -= Time.fixedDeltaTime;
+
+				if(m_untilNextRebuild < 0) {
+					SetFollow(Game.Player.transform.position);
+					m_untilNextRebuild = m_rebuildInterval;
+				}
+			} break;
+
+			case HordeState.Attacking: {
+				if(m_attacked != null && !m_attacked.IsDestroyed) {
+					m_attackTime -= Time.fixedDeltaTime;
+
+					if(m_attackTime <= 0) {
+						m_attacked.TakeDamage(
+							m_damageBase + m_peopleUnderControl.Count * m_damagePerPerson
+						);
+						m_attackTime = 1f / (m_damageBaseRate * m_damageRatePerPerson.Evaluate(m_peopleUnderControl.Count));
+					}
+				} else {
+					CancelAttack();
+				}
+			} break;
+		}
+
+		DoUnitMovement();
+	}
+
+	public void AddToHorde(Person person) {
+		person.SwitchState(m_state switch {
+			HordeState.Attacking => Person.PersonState.Attacking,
+			HordeState.Following => Person.PersonState.Following,
+			_ => Person.PersonState.Calm
+		});
+
+		m_peopleUnderControl.Add(person);
+	}
+
+	private void SetState(HordeState state) {
+		m_state = state;
+	}
+
+	public void RemoveFromHorde(Person person) {
+		m_peopleUnderControl.Remove(person);
+		person.SwitchState(Person.PersonState.Calm);
+	}
+
+	public void BeginAttack(BreakableObject target) {
+		m_attacked = target;
+		SendAttack(target.transform.position);
+		SetState(HordeState.Following);
+	}
+
+	public void CancelAttack() {
+		SetState(HordeState.Following);
+		m_attacked = null;
+	}
+
 	private void SetFollow(Vector2 followPosition) {
 		var target = m_gridController.CurrentFlowField.GetCellAtPositionFromWorldPosition(followPosition);
 
@@ -40,20 +105,21 @@ public class UnitController : MonoBehaviour {
 		m_gridController.CurrentFlowField.CreateFlowField();
 
 		foreach (var person in m_peopleUnderControl) {
-			person.SwitchState(PersonState.FOLLOWING);
+			person.SwitchState(Person.PersonState.Following);
 		}
 
 		if(s != null) s.DrawFlowField();
 	}
 
-	public void SendAttack(Vector2 attackPosition) {
+	private void SendAttack(Vector2 attackPosition) {
 		var cellToAttack = m_gridController.CurrentFlowField.GetCellAtPositionFromWorldPosition(attackPosition);
 		m_gridController.CurrentFlowField.CreateIntegrationField(cellToAttack);
 		m_gridController.CurrentFlowField.CreateFlowField();
 
 		foreach (var person in m_peopleUnderControl) {
-			person.SwitchState(PersonState.ATTACKING);
+			person.SwitchState(Person.PersonState.Attacking);
 		}
 
+		if(s != null) s.DrawFlowField();
 	}
 }
