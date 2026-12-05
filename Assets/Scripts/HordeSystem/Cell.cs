@@ -1,29 +1,24 @@
 using UnityEngine;
 
-public class Cell
-{
-    public Vector3 mWorldPos;
-    public Vector2Int mGridIndex;
-    private byte m_cost;
+public class Cell {
+    public Vector3 worldPos;
+    public Vector2Int gridIndex;
     public byte Cost => m_cost;
-    public ushort mBestCost;
+    public ushort bestCost;
+    public GridDirection bestDirection;
 
-    public GridDirection mBestDirection;
+    private byte m_cost;
 
-
-    public Cell(Vector3 worldPos, Vector2Int gridIndex)
-    {
-        mWorldPos = worldPos;
-        mGridIndex = gridIndex;
+    public Cell(Vector3 worldPos, Vector2Int gridIndex) {
+        this.worldPos = worldPos;
+        this.gridIndex = gridIndex;
         ResetCell();
 
-        mBestDirection = GridDirection.NONE;
-
-
+        bestDirection = GridDirection.NONE;
     }
 
     public void SetBestDirection(GridDirection direction) {
-	    mBestDirection = direction;
+	    bestDirection = direction;
     }
 
     public void ResetCell() {
@@ -31,24 +26,16 @@ public class Cell
 		    m_cost = 1;
 	    }
 
-	    mBestCost = ushort.MaxValue;
+	    bestCost = ushort.MaxValue;
     }
 
-    public void IncreaseCost(int value)
-    {
+    public void SetCost(int value) {
        if(m_cost == byte.MaxValue) return;
+
        if (value + m_cost >= 255) {
 	       m_cost = byte.MaxValue;
        } else {
-
 	       m_cost = (byte)value;
-
        }
     }
-
-
-
-
-
-
 }
