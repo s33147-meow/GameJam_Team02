@@ -275,11 +275,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 189.594}
---- !u!1 &371236063 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 1634455030637862789, guid: ccc5aa14df9a28f488fcf9b5f5cbb932, type: 3}
-  m_PrefabInstance: {fileID: 101830297}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &673393832
 GameObject:
   m_ObjectHideFlags: 0
@@ -446,11 +441,6 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 7
---- !u!1 &826149863 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 1634455030637862789, guid: ccc5aa14df9a28f488fcf9b5f5cbb932, type: 3}
-  m_PrefabInstance: {fileID: 1203507383}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1203507383
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -750,11 +740,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c0cf950db7c5dcb4db1ccb1e85970995, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UnitController
-  m_gridController: {fileID: 1611911241}
-  m_units:
-  - {fileID: 2028802250}
-  - {fileID: 371236063}
-  - {fileID: 826149863}
+  mGridController: {fileID: 1611911241}
+  mUnits: []
   moveSpeed: 3
 --- !u!4 &1810721569
 Transform:
@@ -771,11 +758,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &2028802250 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 1634455030637862789, guid: ccc5aa14df9a28f488fcf9b5f5cbb932, type: 3}
-  m_PrefabInstance: {fileID: 7900628350748438626}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &7900628350748438626
 PrefabInstance:
   m_ObjectHideFlags: 0
