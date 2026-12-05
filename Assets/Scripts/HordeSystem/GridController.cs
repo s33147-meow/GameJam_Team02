@@ -8,14 +8,15 @@ public class GridController : MonoBehaviour {
 	private void InitializeFlowField() {
 		curFlowField = new FlowField(cellRadius, m_gridSize);
 		curFlowField.CreateGrid();
-		
+
 	}
 
 	private void Update() {
 
 		if (Input.GetMouseButtonDown(0)) {
 			InitializeFlowField();
+			curFlowField.CreateCostField();
 		}
-		
+
 	}
 }
