@@ -1,6 +1,5 @@
 using UnityEngine;
 using LitMotion;
-using LitMotion.Extensions;
 
 public class TextIndicator : MonoBehaviour {
 	[SerializeField] private GameObject m_textIndicator;

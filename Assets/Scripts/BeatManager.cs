@@ -20,13 +20,14 @@ public class BeatManager : MonoBehaviour {
 	[Layout("Song", ELayout.TitleBox)] [SerializeField] private double m_bpm = 133.0;
 
 	[Layout("Timings", ELayout.TitleBox)] [SerializeField, Range(0, 1)] private float m_okWindow = 0.24f, m_perfectWindow = 0.10f;
+	[Layout("Timings", ELayout.TitleBox)] [SerializeField] private float m_timeOffset;
 
 	[SerializeField, ReadOnly] private bool m_isRunning = false;
 	[SerializeField, ReadOnly] private double m_startTime;
 
 	[ShowInInspector] public double SongTime => Time - m_startTime;
 	[ShowInInspector] public double Time => AudioSettings.dspTime;
-	[ShowInInspector] public int CurrentBeat => GetNearestBeat(AudioSettings.dspTime);
+	[ShowInInspector] public int CurrentBeat => GetNearestBeat(Time);
 	[ShowInInspector] public double SecondsPerBeat => 1.0 / (m_bpm / 60.0);
 	[ShowInInspector] public double CurrentBeatTime => (GetNearestBeat(Time) + 0) * SecondsPerBeat + m_startTime - Time;
 	[ShowInInspector] public double CurrentBeatProgress => CurrentBeatTime / SecondsPerBeat;
@@ -55,11 +56,11 @@ public class BeatManager : MonoBehaviour {
 	}
 
 	public double BeatToTime(int beat) {
-		return beat * SecondsPerBeat + m_startTime;
+		return beat * SecondsPerBeat + m_startTime + m_timeOffset;
 	}
 
 	public int GetNearestBeat(double at) {
-		at -= m_startTime;
+		at -= m_startTime + m_timeOffset;
 
 		if(SecondsPerBeat <= 0) return 0;
 
@@ -80,8 +81,8 @@ public class BeatManager : MonoBehaviour {
 	public double GetTimeFromNearestBeat(double at) {
 		int beat = GetNearestBeat(at);
 		return Math.Min(
-			GetTimeFromBeat(beat - 1, Time),
-			GetTimeFromBeat(beat - 0, Time)
+			GetTimeFromBeat(beat - 1, at),
+			GetTimeFromBeat(beat - 0, at)
 		);
 	}
 
