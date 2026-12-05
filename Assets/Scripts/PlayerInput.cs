@@ -1,10 +1,8 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Events;
-using System.Diagnostics;
 
-public class PlayerInput : MonoBehaviour
-{
+public class PlayerInput : MonoBehaviour {
     [SerializeField] private InputActionAsset m_inputActionAsset;
 
     [Header("Player Movement")]
@@ -18,22 +16,18 @@ public class PlayerInput : MonoBehaviour
     public UnityEvent eventCommandLeft;
 
 
-    void Start()
-    {
+    private void Start() {
         m_moveInput = m_inputActionAsset["Move"];
         m_commandLeft = m_inputActionAsset["CommandLeft"];
-
     }
 
-    void Update()
-    {
+    private void Update() {
        m_movementVector = m_moveInput.ReadValue<Vector2>();
 
-        if(m_commandLeft.WasPressedThisFrame()){
-            eventCommandLeft.Invoke();
-            UnityEngine.Debug.Log("H");
-        }
+       if(m_commandLeft.WasPressedThisFrame()){
+           eventCommandLeft.Invoke();
+           UnityEngine.Debug.Log("H");
+       }
 
     }
-
 }
