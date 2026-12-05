@@ -243,6 +243,7 @@ MonoBehaviour:
   maxHealth: 200
   m_currentHealth: 0
   healthBar: {fileID: 308482467}
+  spriteRenderer: {fileID: 60422351}
 --- !u!1 &60422349
 GameObject:
   m_ObjectHideFlags: 0
@@ -301,7 +302,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: df8fbe79c3b3b1843b89b5e96d0b9d8c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -399,7 +400,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10911, guid: 0000000000000000f000000000000000, type: 0}
+  m_Sprite: {fileID: 7482667652216324306, guid: 58b7eed3bfea1294fa1e889db2fba7ce, type: 3}
   m_Type: 3
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -442,7 +443,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BreakableHealthBar
   healthBar: {fileID: 188485468}
-  timeOffset: 0.5
+  timeOffset: 0.6
   healthBackgroundBar: {fileID: 1659578672}
 --- !u!224 &308482468
 RectTransform:
@@ -675,22 +676,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7e2dd3e5fc1a0b64797c4f0975f065aa, type: 3}
---- !u!114 &669201553 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 2669773610251118576, guid: 7e2dd3e5fc1a0b64797c4f0975f065aa, type: 3}
-  m_PrefabInstance: {fileID: 1419564781}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b3f162a705a6c094fa2de0726d47b3ac, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Person
---- !u!212 &669201556 stripped
-SpriteRenderer:
-  m_CorrespondingSourceObject: {fileID: 2847468841944704913, guid: 7e2dd3e5fc1a0b64797c4f0975f065aa, type: 3}
-  m_PrefabInstance: {fileID: 1419564781}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &673393832
 GameObject:
   m_ObjectHideFlags: 0
@@ -984,7 +969,8 @@ MonoBehaviour:
   - ^&%(*(@*^!
   - '!##!414141'
   textPrefab: {fileID: 6301866865780323800, guid: 36a2c0b2978c56f42b3af1ad2bf7b8c6, type: 3}
-  speed: 0.4
+  speed: 2
+  strength: 0
   lingeringTime: 2
   fadeoutTime: 2
 --- !u!4 &1109320661
@@ -1194,23 +1180,12 @@ PrefabInstance:
     - target: {fileID: 2669773610251118576, guid: 7e2dd3e5fc1a0b64797c4f0975f065aa, type: 3}
       propertyPath: spriteRenderer
       value: 
-      objectReference: {fileID: 669201556}
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7e2dd3e5fc1a0b64797c4f0975f065aa, type: 3}
---- !u!114 &1601226643 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 2669773610251118576, guid: 7e2dd3e5fc1a0b64797c4f0975f065aa, type: 3}
-  m_PrefabInstance: {fileID: 390633310}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b3f162a705a6c094fa2de0726d47b3ac, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Person
 --- !u!1 &1611911240
 GameObject:
   m_ObjectHideFlags: 0
@@ -1388,10 +1363,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UnitController
   m_gridController: {fileID: 1611911241}
-  peopleUnderControl:
-  - {fileID: 1601226643}
-  - {fileID: 669201553}
-  - {fileID: 2028802255}
+  m_peopleUnderControl: []
+  m_rebuildInterval: 0
   s: {fileID: 1611911243}
 --- !u!4 &1810721569
 Transform:
@@ -1408,17 +1381,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2028802255 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 2669773610251118576, guid: 7e2dd3e5fc1a0b64797c4f0975f065aa, type: 3}
-  m_PrefabInstance: {fileID: 7900628350748438626}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b3f162a705a6c094fa2de0726d47b3ac, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Person
 --- !u!1001 &7900628350748438626
 PrefabInstance:
   m_ObjectHideFlags: 0
