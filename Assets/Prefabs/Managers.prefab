@@ -33,7 +33,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3938286548665225162}
-  - {fileID: 3593052135584474464}
+  - {fileID: 7028296167411009359}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &137914931021668310
@@ -51,7 +51,7 @@ MonoBehaviour:
   m_beatManager: {fileID: 6873529336254115904}
   m_comboManager: {fileID: 1340115784064404075}
   m_playerInput: {fileID: 636319826603812067}
-  m_textIndicator: {fileID: 863535154091903111}
+  m_textIndicator: {fileID: 4689931279503570904}
 --- !u!114 &636319826603812067
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -92,6 +92,51 @@ MonoBehaviour:
   m_allCommands:
   - {fileID: 11400000, guid: 2d4291948cc8b444b85c140bff82781f, type: 2}
   - {fileID: 11400000, guid: 764159ed9782a674484e3f55edb481ba, type: 2}
+--- !u!1 &8460242113289868030
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7028296167411009359}
+  - component: {fileID: 4689931279503570904}
+  m_Layer: 0
+  m_Name: IndicatorManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7028296167411009359
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8460242113289868030}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5333919600296137299}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4689931279503570904
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8460242113289868030}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7ffc01dc9eddff14888bf263347951df, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TextIndicator
+  m_textIndicator: {fileID: 4068469578091845784, guid: b5402fd3d72f736d493df3363597ea19, type: 3}
 --- !u!1001 &7095658905756447410
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -103,6 +148,58 @@ PrefabInstance:
     - target: {fileID: 4403243548843180786, guid: 4e5e014809a88bac485df0b6e3f9ff57, type: 3}
       propertyPath: m_bpm
       value: 150
+      objectReference: {fileID: 0}
+    - target: {fileID: 4403243548843180786, guid: 4e5e014809a88bac485df0b6e3f9ff57, type: 3}
+      propertyPath: m_okWindow
+      value: 0.601
+      objectReference: {fileID: 0}
+    - target: {fileID: 4403243548843180786, guid: 4e5e014809a88bac485df0b6e3f9ff57, type: 3}
+      propertyPath: m_perfectWindow
+      value: 0.317
+      objectReference: {fileID: 0}
+    - target: {fileID: 4403243548843180786, guid: 4e5e014809a88bac485df0b6e3f9ff57, type: 3}
+      propertyPath: m_beatVisualizerCurve.m_Curve.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4403243548843180786, guid: 4e5e014809a88bac485df0b6e3f9ff57, type: 3}
+      propertyPath: m_beatVisualizerCurve.m_Curve.Array.data[1].time
+      value: 0.95584106
+      objectReference: {fileID: 0}
+    - target: {fileID: 4403243548843180786, guid: 4e5e014809a88bac485df0b6e3f9ff57, type: 3}
+      propertyPath: m_beatVisualizerCurve.m_Curve.Array.data[1].value
+      value: 1.0066681
+      objectReference: {fileID: 0}
+    - target: {fileID: 4403243548843180786, guid: 4e5e014809a88bac485df0b6e3f9ff57, type: 3}
+      propertyPath: m_beatVisualizerCurve.m_Curve.Array.data[0].inSlope
+      value: 0.017207978
+      objectReference: {fileID: 0}
+    - target: {fileID: 4403243548843180786, guid: 4e5e014809a88bac485df0b6e3f9ff57, type: 3}
+      propertyPath: m_beatVisualizerCurve.m_Curve.Array.data[1].inSlope
+      value: 5.3628616
+      objectReference: {fileID: 0}
+    - target: {fileID: 4403243548843180786, guid: 4e5e014809a88bac485df0b6e3f9ff57, type: 3}
+      propertyPath: m_beatVisualizerCurve.m_Curve.Array.data[0].outSlope
+      value: 0.017207978
+      objectReference: {fileID: 0}
+    - target: {fileID: 4403243548843180786, guid: 4e5e014809a88bac485df0b6e3f9ff57, type: 3}
+      propertyPath: m_beatVisualizerCurve.m_Curve.Array.data[1].inWeight
+      value: 0.12008423
+      objectReference: {fileID: 0}
+    - target: {fileID: 4403243548843180786, guid: 4e5e014809a88bac485df0b6e3f9ff57, type: 3}
+      propertyPath: m_beatVisualizerCurve.m_Curve.Array.data[1].outSlope
+      value: 5.3628616
+      objectReference: {fileID: 0}
+    - target: {fileID: 4403243548843180786, guid: 4e5e014809a88bac485df0b6e3f9ff57, type: 3}
+      propertyPath: m_beatVisualizerCurve.m_Curve.Array.data[0].outWeight
+      value: 0.25827813
+      objectReference: {fileID: 0}
+    - target: {fileID: 4403243548843180786, guid: 4e5e014809a88bac485df0b6e3f9ff57, type: 3}
+      propertyPath: m_beatVisualizerCurve.m_Curve.Array.data[0].weightedMode
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 4403243548843180786, guid: 4e5e014809a88bac485df0b6e3f9ff57, type: 3}
+      propertyPath: m_beatVisualizerCurve.m_Curve.Array.data[1].weightedMode
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 6113681332988575177, guid: 4e5e014809a88bac485df0b6e3f9ff57, type: 3}
       propertyPath: m_Name
