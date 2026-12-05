@@ -106,6 +106,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ad0acb72a638abad98e42c68b273b712, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player
+  m_playerInput: {fileID: 12348406529394346}
+  m_moveSpeed: 10
+  m_playerRigidbody: {fileID: 914887180201547220}
 --- !u!114 &12348406529394346
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -119,8 +122,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInput
   m_inputActionAsset: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
-  player_DELETE: {fileID: 914887180201547220}
-  m_moveSpeed: 10
 --- !u!50 &914887180201547220
 Rigidbody2D:
   serializedVersion: 5
@@ -146,5 +147,5 @@ Rigidbody2D:
     m_Bits: 0
   m_Interpolate: 0
   m_SleepingMode: 1
-  m_CollisionDetection: 0
+  m_CollisionDetection: 1
   m_Constraints: 0
