@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 7b2c5f47316de204581d64ed79326b6f
+guid: 8277ea544911228469834d4020f214a0
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -8273722480609362352
-    second: sciana_0
+      213: -7501953371026131480
+    second: sciana 1_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -100,7 +100,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: sciana_0
+      name: sciana 1_0
       rect:
         serializedVersion: 2
         x: 0
@@ -115,14 +115,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 05e7d1d6d35dd2d80800000000000000
-      internalID: -8273722480609362352
+      spriteID: 8e57176f725b3e790800000000000000
+      internalID: -7501953371026131480
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sciana_1
+      name: sciana 1_1
       rect:
         serializedVersion: 2
         x: 32
@@ -137,14 +137,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d45624a76baddeb4d868475bfbc32d8b
-      internalID: 1957658233
+      spriteID: 0507481b9ba24704e8b67105ace47155
+      internalID: -1828524651
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sciana_2
+      name: sciana 1_2
       rect:
         serializedVersion: 2
         x: 64
@@ -159,14 +159,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f75c7df5f8f630444ae9e273dbe4abd9
-      internalID: 1294794101
+      spriteID: ee8033e8c5ac6654aa7862dc416fba6b
+      internalID: 1541652828
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sciana_3
+      name: sciana 1_3
       rect:
         serializedVersion: 2
         x: 96
@@ -181,14 +181,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e6a5369aed7e9874990d359d94b226e3
-      internalID: 497793716
+      spriteID: 6e56896880627174f8b4566be7d8f3e1
+      internalID: -531853677
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sciana_4
+      name: sciana 1_4
       rect:
         serializedVersion: 2
         x: 128
@@ -203,14 +203,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f7645046eacd9cc4fb09e4dc11fcf412
-      internalID: -574299425
+      spriteID: 3c49e91cadb466745a4625066acc81ab
+      internalID: 1605088554
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sciana_5
+      name: sciana 1_5
       rect:
         serializedVersion: 2
         x: 160
@@ -225,14 +225,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 843edc9542e206a48898210eb1ee3305
-      internalID: 1641558943
+      spriteID: a385fad53b1bfaa4089273098c1ccb55
+      internalID: 829637025
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sciana_6
+      name: sciana 1_6
       rect:
         serializedVersion: 2
         x: 0
@@ -247,14 +247,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 01cbe3ef031e40740bc6a485d115dd56
-      internalID: -1140595827
+      spriteID: db5fa444bb168f54e8a9397523d2db2c
+      internalID: 192589334
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sciana_7
+      name: sciana 1_7
       rect:
         serializedVersion: 2
         x: 32
@@ -269,14 +269,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c46f89e69c438ba4bac07819ab1b64b3
-      internalID: 585667912
+      spriteID: fca2cbc2ed475a54f810b3fd98f4c988
+      internalID: 1266621495
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sciana_8
+      name: sciana 1_8
       rect:
         serializedVersion: 2
         x: 64
@@ -291,14 +291,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a34081f1b0337ae4891bee1759011ce7
-      internalID: 1003780748
+      spriteID: 347b96e8d7a90ca42a7381e580b856d8
+      internalID: -137170504
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sciana_9
+      name: sciana 1_9
       rect:
         serializedVersion: 2
         x: 96
@@ -313,14 +313,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8adb6e148d693a94396bc1eaa7ce93a3
-      internalID: -1642002339
+      spriteID: eebe0e31ad6bd74469ee713268b3bbcb
+      internalID: 379135684
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sciana_10
+      name: sciana 1_10
       rect:
         serializedVersion: 2
         x: 128
@@ -335,14 +335,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 331f15120d1caf34ca55642247aad4e8
-      internalID: -1487644865
+      spriteID: bae5c83e70d58fa429eddf625ab90a18
+      internalID: 1517320055
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sciana_11
+      name: sciana 1_11
       rect:
         serializedVersion: 2
         x: 160
@@ -357,14 +357,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fc8de3e3268427a459486e1547ee38d9
-      internalID: 868910572
+      spriteID: c0da50adb14f6004f87b9e277ae47864
+      internalID: -1056104093
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sciana_12
+      name: sciana 1_12
       rect:
         serializedVersion: 2
         x: 0
@@ -379,14 +379,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 54f9f44b7d0a2e14fa883b28312c6b56
-      internalID: -334744018
+      spriteID: 0ce3c63bec20c254e92a942a65839a50
+      internalID: -343453090
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sciana_13
+      name: sciana 1_13
       rect:
         serializedVersion: 2
         x: 32
@@ -401,14 +401,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0ad551afddc11994f8dc0fcb6c02e9ee
-      internalID: -1982392552
+      spriteID: a17992733f364e641bc78aac0d4b67c6
+      internalID: 374081724
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sciana_14
+      name: sciana 1_14
       rect:
         serializedVersion: 2
         x: 64
@@ -423,14 +423,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9765f600e03cf87439406ed9b13c1af3
-      internalID: -24250985
+      spriteID: 2e8401b6241e75a4cb98a0d0c00f89f9
+      internalID: 331555608
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sciana_15
+      name: sciana 1_15
       rect:
         serializedVersion: 2
         x: 96
@@ -445,14 +445,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1e76b8d3d9268644d903cc1c4d5cca22
-      internalID: 1064132125
+      spriteID: 3bc711b72f470dc4e9664304c9237acb
+      internalID: -895712721
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sciana_16
+      name: sciana 1_16
       rect:
         serializedVersion: 2
         x: 128
@@ -467,14 +467,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 259fcb206e40811468cfd51965af2e42
-      internalID: -1889957820
+      spriteID: 247934b475212184c8e1fd9cf2d2f278
+      internalID: -638825010
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sciana_17
+      name: sciana 1_17
       rect:
         serializedVersion: 2
         x: 160
@@ -489,14 +489,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: cfe24d14a96057e439ed5ed8ec059c19
-      internalID: -1869274585
+      spriteID: 5abb12cb962a37f40809e1e9887febd4
+      internalID: 940327104
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sciana_18
+      name: sciana 1_18
       rect:
         serializedVersion: 2
         x: 0
@@ -511,14 +511,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3548811d5766fc145ab26bfd120260b7
-      internalID: -1415529006
+      spriteID: 607627b5672abf14998f4bd9aa6ef5c7
+      internalID: 554915431
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sciana_19
+      name: sciana 1_19
       rect:
         serializedVersion: 2
         x: 32
@@ -533,14 +533,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fd4afff210427114ebdf1120091ca1e0
-      internalID: 1395915668
+      spriteID: df51dfb6f7cd5844f95cc733324892dc
+      internalID: 1318752542
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sciana_20
+      name: sciana 1_20
       rect:
         serializedVersion: 2
         x: 64
@@ -555,80 +555,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 152ac6d4541f3634a9cfdbedc5cda106
-      internalID: 127200166
+      spriteID: 011cb3dcbcb8fd54ea33d9246bb2c5bf
+      internalID: -765828981
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sciana_21
-      rect:
-        serializedVersion: 2
-        x: 96
-        y: 64
-        width: 32
-        height: 32
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 0b6fa7d6915a48e4988a79f837904bf2
-      internalID: -1481552801
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sciana_22
-      rect:
-        serializedVersion: 2
-        x: 128
-        y: 64
-        width: 32
-        height: 32
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 802d3b804648cb3428bc197b449de90d
-      internalID: -1181892414
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sciana_23
-      rect:
-        serializedVersion: 2
-        x: 160
-        y: 64
-        width: 32
-        height: 32
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 551f910d6926caf42b6810bf903d82cd
-      internalID: -1856827620
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sciana_24
+      name: sciana 1_21
       rect:
         serializedVersion: 2
         x: 0
@@ -643,14 +577,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b7ae1719878b437489bfa6e44c49948e
-      internalID: 88849251
+      spriteID: 221a76b5c4206ef4b94ca9e426ee3a59
+      internalID: -1788719805
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sciana_25
+      name: sciana 1_22
       rect:
         serializedVersion: 2
         x: 32
@@ -665,14 +599,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c800115c4a98f3a40b114089e2f8da58
-      internalID: -31916826
+      spriteID: 2403cd1485dd0ab4387edb66503c60aa
+      internalID: -1533010624
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sciana_26
+      name: sciana 1_23
       rect:
         serializedVersion: 2
         x: 64
@@ -687,14 +621,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c0803e4221a7cae47a874d80b377a63f
-      internalID: 1649427430
+      spriteID: 16956657ab3198c49ad7069a49a85697
+      internalID: -1652007346
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sciana_27
+      name: sciana 1_24
       rect:
         serializedVersion: 2
         x: 0
@@ -709,14 +643,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b5fb9e9acdf431d4a95e0534d35851eb
-      internalID: -1948186268
+      spriteID: 4bcbceb0f0c36b94cba9252d8f0f97e1
+      internalID: -962417
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sciana_28
+      name: sciana 1_25
       rect:
         serializedVersion: 2
         x: 32
@@ -731,14 +665,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a963f715a782a174491e80276944f069
-      internalID: 5207290
+      spriteID: 64d6f3087e0d2e84da1fc1b0dd8370fc
+      internalID: 874822853
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sciana_29
+      name: sciana 1_26
       rect:
         serializedVersion: 2
         x: 64
@@ -753,8 +687,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d17a4e85789b2384583f22f18ed4bfb7
-      internalID: -1874583569
+      spriteID: 7369b5a1863fa8544b18c1911623c5f4
+      internalID: 479359414
       vertices: []
       indices: 
       edges: []
@@ -763,7 +697,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: aa5b047efae5360478d791111133bd7b
+    spriteID: 643477b843c4acc499366688ee821462
     internalID: 0
     vertices: []
     indices: 
@@ -775,36 +709,33 @@ TextureImporter:
       - key: SpriteEditor.SliceSettings
         value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":32.0,"y":32.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      sciana_0: -8273722480609362352
-      sciana_1: 1957658233
-      sciana_10: -1487644865
-      sciana_11: 868910572
-      sciana_12: -334744018
-      sciana_13: -1982392552
-      sciana_14: -24250985
-      sciana_15: 1064132125
-      sciana_16: -1889957820
-      sciana_17: -1869274585
-      sciana_18: -1415529006
-      sciana_19: 1395915668
-      sciana_2: 1294794101
-      sciana_20: 127200166
-      sciana_21: -1481552801
-      sciana_22: -1181892414
-      sciana_23: -1856827620
-      sciana_24: 88849251
-      sciana_25: -31916826
-      sciana_26: 1649427430
-      sciana_27: -1948186268
-      sciana_28: 5207290
-      sciana_29: -1874583569
-      sciana_3: 497793716
-      sciana_4: -574299425
-      sciana_5: 1641558943
-      sciana_6: -1140595827
-      sciana_7: 585667912
-      sciana_8: 1003780748
-      sciana_9: -1642002339
+      sciana 1_0: -7501953371026131480
+      sciana 1_1: -1828524651
+      sciana 1_10: 1517320055
+      sciana 1_11: -1056104093
+      sciana 1_12: -343453090
+      sciana 1_13: 374081724
+      sciana 1_14: 331555608
+      sciana 1_15: -895712721
+      sciana 1_16: -638825010
+      sciana 1_17: 940327104
+      sciana 1_18: 554915431
+      sciana 1_19: 1318752542
+      sciana 1_2: 1541652828
+      sciana 1_20: -765828981
+      sciana 1_21: -1788719805
+      sciana 1_22: -1533010624
+      sciana 1_23: -1652007346
+      sciana 1_24: -962417
+      sciana 1_25: 874822853
+      sciana 1_26: 479359414
+      sciana 1_3: -531853677
+      sciana 1_4: 1605088554
+      sciana 1_5: 829637025
+      sciana 1_6: 192589334
+      sciana 1_7: 1266621495
+      sciana 1_8: -137170504
+      sciana 1_9: 379135684
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
