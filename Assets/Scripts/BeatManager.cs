@@ -17,6 +17,9 @@ public class BeatManager : MonoBehaviour {
 	[SerializeField] private AudioSource m_audioSource;
 	[SerializeField] private double m_bpm = 133.0;
 
+	[Layout("Timings", ELayout.TitleBox)]
+	[SerializeField, Range(0, 1)] private float m_okWindow = 0.24f, m_perfectWindow = 0.10f;
+
 	[SerializeField, ReadOnly] private bool m_isRunning = false;
 	[SerializeField, ReadOnly] private double m_startTime;
 
@@ -44,6 +47,10 @@ public class BeatManager : MonoBehaviour {
 		m_audioSource.PlayScheduled(m_startTime);
 	}
 
+	public double GetTimeFromBeat(int beat) {
+		return beat * SecondsPerBeat + m_startTime;
+	}
+
 	public int GetNearestBeat(double at) {
 		at -= m_startTime;
 
@@ -63,13 +70,10 @@ public class BeatManager : MonoBehaviour {
 
 		return Math.Min(
 			Math.Abs(
-				(beat - 1) * SecondsPerBeat + m_startTime
-				- Time
+				GetTimeFromBeat(beat - 1) - Time
 			),
-
 			Math.Abs(
-				(beat + 0) * SecondsPerBeat + m_startTime
-				- Time
+				GetTimeFromBeat(beat) - Time
 			)
 		);
 	}
@@ -81,12 +85,23 @@ public class BeatManager : MonoBehaviour {
 
 
 	public TimeJudgement GetTimeJudgement(double time) {
-		return TimeJudgement.OnTime;
+		double tf = GetTimeFromNearestBeat(time);
+
+		bool late = tf == GetTimeFromBeat(GetNearestBeat(time) - 1);
+
+		if(tf < m_perfectWindow * (SecondsPerBeat) / 2) {
+			return TimeJudgement.OnTime;
+		} else if(tf < m_okWindow * (SecondsPerBeat / 2)) {
+			return late ? TimeJudgement.Late : TimeJudgement.Early;
+		} else {
+			return late ? TimeJudgement.TooLate : TimeJudgement.TooEarly;
+		}
 	}
 
 	public bool IsOnBeat(double time) {
-		return GetTimeJudgement(time) == TimeJudgement.OnTime;
+		return GetTimeJudgement(time) is TimeJudgement.Early or TimeJudgement.Late or TimeJudgement.OnTime;
 	}
+
 
 	private void Update() {
 		if(!m_isRunning) return;
