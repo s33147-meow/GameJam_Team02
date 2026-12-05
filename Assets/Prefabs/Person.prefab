@@ -120,7 +120,7 @@ Rigidbody2D:
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
-  m_Constraints: 0
+  m_Constraints: 4
 --- !u!58 &8810591519166190968
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -169,7 +169,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b3f162a705a6c094fa2de0726d47b3ac, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Person
+  enemy_layer:
+    serializedVersion: 2
+    m_Bits: 128
   moveSpeed: 5
+  damageAttack: 10
+  attackSpeed: 2
+  attackRange: 0.5
   spriteRenderer: {fileID: 2847468841944704913}
   personState: 0
   mRigidBody: {fileID: 7325488834805318317}

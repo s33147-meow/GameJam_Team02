@@ -1,3 +1,4 @@
+using LitMotion;
 using UnityEngine;
 
 
@@ -11,7 +12,7 @@ public enum PersonState {
 public class Person : MonoBehaviour {
 
 
-	public static readonly LayerMask ENEMY_LAYER = LayerMask.NameToLayer("Enemey");
+	public LayerMask enemy_layer;
 
 	[Header("Stats")]
 	[SerializeField] private float moveSpeed = 5f;
@@ -20,6 +21,9 @@ public class Person : MonoBehaviour {
     [SerializeField] private int damageAttack = 10;
     [SerializeField] private float attackSpeed = 1f;
     [SerializeField] private float attackRange = 0.2f;
+
+    private float attackTimer = 0f;
+
     private bool m_attackOnCooldown = false;
 
 
@@ -34,6 +38,7 @@ public class Person : MonoBehaviour {
 
     public void Start() {
 	    SwitchState(PersonState.FOLLOWING);
+	    
     }
 
     public void Move(Vector3 direction)
@@ -68,27 +73,40 @@ public class Person : MonoBehaviour {
 	    if (personState == PersonState.ATTACKING) {
 		    Attack();
 	    }
+
+	    if (attackTimer >= 0)
+	    {
+		    attackTimer -= Time.fixedDeltaTime;
+		    if (attackTimer <= 0) {
+			    m_attackOnCooldown = false;
+		    }
+	    }
+
     }
 
 
     private void Attack()
     {
+	    Debug.Log("Attack");
 	    if (m_attackOnCooldown) {
 		    return;
 	    }
 	    mRigidBody.linearVelocity = Vector2.zero;
 
 
-	    Collider2D collider = Physics2D.OverlapCircle(transform.position, attackRange,ENEMY_LAYER);
+	    Collider2D collider = Physics2D.OverlapCircle(transform.position, attackRange,enemy_layer);
 
 	    if (collider != null) {
 
 		    if (collider.gameObject.TryGetComponent<BreakableObject>(out BreakableObject breakableObject)) {
 			    breakableObject.TakeDamage(damageAttack);
 
+
+
+			    attackTimer = attackSpeed;
 			    m_attackOnCooldown = true;
 
-			    //Lit motion attack cooldown
+
 		    }
 	    }
     }
