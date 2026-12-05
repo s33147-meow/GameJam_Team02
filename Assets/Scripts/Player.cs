@@ -3,7 +3,7 @@ using UnityEngine.InputSystem;
 
 public class Player : MonoBehaviour
 {
-    [SerializeField] private PlayerInput m_playerInput;
+    private PlayerInput m_playerInput;
     [Header("Movement")]
     [SerializeField] private float m_moveSpeed;
     [SerializeField] private Rigidbody2D m_playerRigidbody;
@@ -11,6 +11,7 @@ public class Player : MonoBehaviour
     void Start()
     {
        m_playerRigidbody.gravityScale = 0;
+       m_playerInput = Game.Instance.PlayerInput;
     }
     
     void Update()

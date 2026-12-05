@@ -31,7 +31,7 @@ public class PlayerInput : MonoBehaviour
 
         if(m_commandLeft.WasPressedThisFrame()){
             eventCommandLeft.Invoke();
-            
+            UnityEngine.Debug.Log("H");
         }
 
     }

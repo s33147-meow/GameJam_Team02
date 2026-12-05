@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5333919600296137299}
   - component: {fileID: 137914931021668310}
+  - component: {fileID: 636319826603812067}
   m_Layer: 0
   m_Name: Managers
   m_TagString: Untagged
@@ -45,3 +46,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game
   m_beatManager: {fileID: 0}
+  m_playerInput: {fileID: 636319826603812067}
+--- !u!114 &636319826603812067
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4238138201670763454}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 73f6d962df889d7429fc3d43f864fa2d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerInput
+  m_inputActionAsset: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+  eventCommandLeft:
+    m_PersistentCalls:
+      m_Calls: []
