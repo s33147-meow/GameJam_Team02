@@ -778,6 +778,7 @@ GameObject:
   - component: {fileID: 3965266434430587027}
   - component: {fileID: 7232748798425973054}
   - component: {fileID: 2739812596059322693}
+  - component: {fileID: -5140957682980045114}
   m_Layer: 7
   m_Name: Evil_Flag
   m_TagString: Untagged
@@ -848,6 +849,7 @@ MonoBehaviour:
   m_currentHealth: 0
   m_isDestroyed: 0
   m_spriteRenderer: {fileID: 7410740783536499853}
+  m_power: 10
   m_commandTarget: {fileID: 2739812596059322693}
   m_evilSprite: {fileID: 576509382889336259, guid: 543dae2979b53444f8c87c5f669e9a0f, type: 3}
   m_brokenSprite: {fileID: -502305044512992105, guid: 543dae2979b53444f8c87c5f669e9a0f, type: 3}
@@ -880,6 +882,42 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!58 &-5140957682980045114
+CircleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6011583751984492802}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0.22286755, y: 0.70892906}
+  m_Radius: 0.33625603
 --- !u!1 &6736652444246335418
 GameObject:
   m_ObjectHideFlags: 0
