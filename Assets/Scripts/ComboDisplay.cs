@@ -45,6 +45,10 @@ public class ComboDisplay : MonoBehaviour {
 		}
 	}
 
+	public void InsertInput(ComboManager.InputDirection direction) {
+		AdvanceCombo(direction);
+	}
+
 
 
 
