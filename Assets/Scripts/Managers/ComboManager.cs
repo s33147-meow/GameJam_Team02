@@ -21,6 +21,8 @@ public class ComboManager : MonoBehaviour
 	[SerializeField] private int m_beatMissMargin;
 	[SerializeField] private int m_missedBeats;
 
+	[SerializeField] private float m_forgivinessFactor = 0.6f;
+
 
 	[Header("Icons")]
 	public Sprite upIcon;
@@ -68,7 +70,7 @@ public class ComboManager : MonoBehaviour
 	private void OnCommandPressed(InputDirection direction) {
 		m_missedBeats = 0;
 
-		if (m_beatManager.IsOnTime() && (m_beatManager.Time - m_lastBeatPress) > m_beatManager.SecondsPerBeat * 0.7f) {
+		if (m_beatManager.IsOnTime() && (m_beatManager.Time - m_lastBeatPress) > m_beatManager.SecondsPerBeat * m_forgivinessFactor) {
 			m_currentCombo.Add(direction);
 			//UI
 			Game.PlayerHUD.ComboDisplay.InsertInput(direction);

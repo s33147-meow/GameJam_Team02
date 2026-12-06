@@ -1,4 +1,4 @@
-using UnityEditor;
+// using UnityEditor;
 using UnityEngine;
 
 public enum FlowFieldDisplayType { None, AllIcons, DestinationIcon, CostField, IntegrationField };
@@ -164,7 +164,7 @@ public class GridDebug : MonoBehaviour {
 
 				foreach (Cell curCell in curFlowField.Grid)
 				{
-					Handles.Label(curCell.worldPos, curCell.Cost.ToString(), style);
+					// Handles.Label(curCell.worldPos, curCell.Cost.ToString(), style);
 				}
 				break;
 
@@ -172,7 +172,7 @@ public class GridDebug : MonoBehaviour {
 
 				foreach (Cell curCell in curFlowField.Grid)
 				{
-					Handles.Label(curCell.worldPos, curCell.bestCost.ToString(), style);
+					// Handles.Label(curCell.worldPos, curCell.bestCost.ToString(), style);
 				}
 				break;
 

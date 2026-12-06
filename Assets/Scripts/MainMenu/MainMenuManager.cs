@@ -1,12 +1,12 @@
 using LitMotion;
+using SaintsField;
 using Sound;
-using UnityEditor;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class MainMenuManager : MonoBehaviour {
-	[SerializeField] private SceneAsset gameScene;
+	[SerializeField] private SceneReference gameScene;
 
 
 	[SerializeField] private ClipSex m_audioClip;
@@ -22,17 +22,13 @@ public class MainMenuManager : MonoBehaviour {
 	[SerializeField] private float hoverValue;
 
 
-	public void Start()
-	{
+	public void Start() {
 		startButton.onClick.AddListener(LoadGameScene);
 	}
 
 
-	void LoadGameScene()
-	{
-
+	void LoadGameScene() {
 		m_audioClip.Play(transform.position);
-
 		//SceneManager.LoadScene(gameScene.name);
 	}
 
