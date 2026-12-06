@@ -51,17 +51,5 @@ public class BreakableObject : MonoBehaviour {
 			.Bind(x => {
 				spriteRenderer.transform.localScale = m_orgScale * x;
 			});
-		// LMotion.Create(0.0f, 1.0f, 0.02f).WithOnComplete
-		// 	(() => LMotion.Create(1.0f, 0.0f, 0.01f).Bind(x => {
-		// 		m_material.SetFloat("_FlashFactor", x);
-		// 	})).Bind(x => {
-		// 		m_material.SetFloat("_FlashFactor", x);
-		// });
-
-		// LMotion.Create(1.0f, 1.1f, 0.02f).WithOnComplete
-		// 	(()=>LMotion.Create(1.1f, 1.0f, 0.01f).Bind(x => {
-		// 	})).Bind(x => {
-		// 		spriteRenderer.transform.localScale = m_orgScale * x;
-		// });
 	}
 }

@@ -1,3 +1,4 @@
+using SaintsField.Playa;
 using UnityEngine;
 
 
@@ -8,80 +9,46 @@ public class Person : MonoBehaviour {
 		Attacking,
 	}
 
-
     [SerializeField] private Rigidbody2D m_rb;
+
+	[Layout("Color", ELayout.TitleBox), SerializeField] private Gradient m_colorDefault, m_colorHorde;
     [SerializeField] private SpriteRenderer m_spriteRenderer;
 	[SerializeField] private LayerMask m_enemyLayer;
-
+	[SerializeField] private float m_moveSpeed;
     public float MoveSpeed => m_moveSpeed;
-	[SerializeField] private float m_moveSpeed = 5f;
-    [SerializeField] private int m_damageAttack = 10;
-    [SerializeField] private float m_attackSpeed = 1f;
-    [SerializeField] private float m_attackRange = 0.2f;
-
-    private float m_attackTimer = 0f;
-    private bool m_attackOnCooldown = false;
-
-    public PersonState personState = PersonState.Calm;
+	private PersonState m_state;
+	public PersonState State => m_state;
 
     public void Start() {
 	    SwitchState(PersonState.Following);
     }
 
     public void Move(Vector3 direction) {
-	    m_rb.linearVelocity = direction * MoveSpeed;
+	    m_rb.linearVelocity = Vector2.Lerp(m_rb.linearVelocity, direction * MoveSpeed, Time.fixedDeltaTime * 4f);
     }
 
-
     public void SwitchState(PersonState state) {
+		if(m_state == state) return;
+
 	    switch (state) {
 		    case PersonState.Calm:
-			    m_spriteRenderer.color = Color.white;
+				SetRandomColor(m_colorDefault);
 			    break;
 
 		    case PersonState.Following:
-			    m_spriteRenderer.color = Color.blue;
+				SetRandomColor(m_colorHorde);
 			    break;
 
 		    case PersonState.Attacking:
-			    m_spriteRenderer.color = Color.red;
+				if(m_state == PersonState.Calm) SetRandomColor(m_colorHorde);
 			    break;
 
 	    }
-	    personState = state;
+	    m_state = state;
     }
 
-    // private void FixedUpdate() {
-    //  if (personState == PersonState.Attacking) {
-    //   Attack();
-    //  }
-    //
-    //  if (m_attackTimer >= 0) {
-    //   m_attackTimer -= Time.fixedDeltaTime;
-    //   if (m_attackTimer <= 0) {
-    //    m_attackOnCooldown = false;
-    //   }
-    //  }
-    //
-    // }
-
-
-    private void Attack() {
-	    // Debug.Log("Attack");
-	    // if (m_attackOnCooldown) {
-	    //  return;
-	    // }
-
-	    // var collider = Physics2D.OverlapCircle(transform.position, m_attackRange, m_enemyLayer);
-	    //
-	    // if (collider != null) {
-	    //  if (collider.gameObject.TryGetComponent<BreakableObject>(out BreakableObject breakableObject)) {
-	    //   breakableObject.TakeDamage(m_damageAttack);
-	    //   m_attackTimer = m_attackSpeed;
-	    //   m_attackOnCooldown = true;
-	    //  }
-	    // }
-    }
-
+	private void SetRandomColor(Gradient g) {
+		m_spriteRenderer.color = g.Evaluate(Random.Range(0f, 1f));
+	}
 
 }
