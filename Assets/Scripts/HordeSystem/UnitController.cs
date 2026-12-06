@@ -25,6 +25,8 @@ public class UnitController : MonoBehaviour {
 	[SerializeField] private float m_damageBaseRate;
 	[SerializeField] private AnimationCurve m_damageRatePerPerson;
 
+	private int m_lastBeat = -1;
+
 
 	private void DoUnitMovement() {
 		if(m_gridController.CurrentFlowField == null) {
@@ -55,10 +57,11 @@ public class UnitController : MonoBehaviour {
 				if(m_attacked != null && !m_attacked.IsDestroyed) {
 					m_attackTime -= Time.fixedDeltaTime;
 
-					if(m_attackTime <= 0) {
+					if(Game.BeatManager.CurrentBeat != m_lastBeat) {
 						m_attacked.TakeDamage(
 							m_damageBase + m_peopleUnderControl.Count * m_damagePerPerson
 						);
+						m_lastBeat = Game.BeatManager.CurrentBeat;
 						m_attackTime = 1f / (m_damageBaseRate * m_damageRatePerPerson.Evaluate(m_peopleUnderControl.Count));
 					}
 				} else {
