@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Events;
 
 public class SlideShow : MonoBehaviour
 {
@@ -7,6 +8,10 @@ public class SlideShow : MonoBehaviour
 
 	private int slideIndex = 0;
 	[SerializeField] bool	startShowOnStart = true;
+
+
+	public UnityEvent onStart= new UnityEvent();
+	public UnityEvent onEnd= new UnityEvent();
 
 	void Start() {
 		if (startShowOnStart) {
@@ -23,6 +28,7 @@ public class SlideShow : MonoBehaviour
 			slide.gameObject.SetActive(false);
 		}
 		slides[slideIndex].SetActive(true);
+		onStart.Invoke();
 
 	}
 
@@ -46,5 +52,6 @@ public class SlideShow : MonoBehaviour
 			slide.SetActive(false);
 		}
 		this.gameObject.SetActive(false);
+		onEnd.Invoke();
 	}
 }
