@@ -16,7 +16,12 @@ public class SlideShow : MonoBehaviour
 	void Start() {
 		if (startShowOnStart) {
 			StartSlideShow();
+
 		}
+	}
+
+	private void OnEnable() {
+		Game.PlayerInput.eventCommandDown.AddListener(() => NextSlide());
 	}
 
 	public void StartSlideShow()
@@ -32,7 +37,10 @@ public class SlideShow : MonoBehaviour
 
 	}
 
+
 	public void NextSlide() {
+		if(!gameObject.activeSelf) return;
+
 		slideIndex++;
 		if (slideIndex >= slides.Length) {
 				endSlideShow();
