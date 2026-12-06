@@ -8,8 +8,6 @@ public class BreakableObject : MonoBehaviour {
 	[SerializeField] private int m_maxHealth = 200;
 	[SerializeField] private int m_currentHealth;
 	[SerializeField] private bool m_isDestroyed = false;
-
-    [SerializeField] private BreakableHealthBar healthBar;
 	[SerializeField] private SpriteRenderer spriteRenderer;
 
 	private Material m_material;
@@ -24,7 +22,7 @@ public class BreakableObject : MonoBehaviour {
 		m_orgScale = spriteRenderer.transform.localScale;
 	}
 
-	public void TakeDamage(int amount) {
+	public virtual void TakeDamage(int amount) {
 		m_currentHealth -= amount;
 		m_healthBar.HealthChanged(m_currentHealth / (float)m_maxHealth);
 
@@ -36,24 +34,34 @@ public class BreakableObject : MonoBehaviour {
 		}
 	}
 
-	public void DestroyObject() {
+	protected virtual void DestroyObject() {
 		gameObject.SetActive(false);
 		m_isDestroyed = true;
 	}
 
-	private void HitEffect() {
-		LMotion.Create(0.0f, 1.0f, 0.02f).WithOnComplete
-			(() => LMotion.Create(1.0f, 0.0f, 0.01f).Bind(x => {
+	protected virtual void HitEffect() {
+		LMotion.Create(0.0f, 1.0f, 0.06f)
+			.WithLoops(2, LoopType.Yoyo)
+			.Bind(x => {
 				m_material.SetFloat("_FlashFactor", x);
-			})).Bind(x => {
-				m_material.SetFloat("_FlashFactor", x);
-		});
+			});
 
-		LMotion.Create(1.0f, 1.1f, 0.02f).WithOnComplete
-			(()=>LMotion.Create(1.1f, 1.0f, 0.01f).Bind(x => {
+		LMotion.Create(1.0f, 1.1f, 0.06f)
+			.WithLoops(2, LoopType.Yoyo)
+			.Bind(x => {
 				spriteRenderer.transform.localScale = m_orgScale * x;
-			})).Bind(x => {
-				spriteRenderer.transform.localScale = m_orgScale * x;
-		});
+			});
+		// LMotion.Create(0.0f, 1.0f, 0.02f).WithOnComplete
+		// 	(() => LMotion.Create(1.0f, 0.0f, 0.01f).Bind(x => {
+		// 		m_material.SetFloat("_FlashFactor", x);
+		// 	})).Bind(x => {
+		// 		m_material.SetFloat("_FlashFactor", x);
+		// });
+
+		// LMotion.Create(1.0f, 1.1f, 0.02f).WithOnComplete
+		// 	(()=>LMotion.Create(1.1f, 1.0f, 0.01f).Bind(x => {
+		// 	})).Bind(x => {
+		// 		spriteRenderer.transform.localScale = m_orgScale * x;
+		// });
 	}
 }

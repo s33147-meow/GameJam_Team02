@@ -107,8 +107,7 @@ GameObject:
   - component: {fileID: 4249376733523834375}
   - component: {fileID: 914887180201547220}
   - component: {fileID: 4329445306123248961}
-  - component: {fileID: 534909873787872833}
-  - component: {fileID: 2651567723474193912}
+  - component: {fileID: 7485348622018702265}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -129,8 +128,8 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 5178456794718022099}
   - {fileID: 7340460074498666346}
+  - {fileID: 8521476915237823804}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &4249376733523834375
@@ -210,6 +209,20 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Radius: 0.5
+--- !u!114 &7485348622018702265
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5716816199822012308}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ca300c21aa88d94786bbf8a49a98929, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerAnimator
+  m_playerAnimator: {fileID: 3583840254500388124}
+  player: {fileID: 4249376733523834375}
 --- !u!1 &5746438187736358095
 GameObject:
   m_ObjectHideFlags: 0
@@ -220,6 +233,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7340460074498666346}
   - component: {fileID: 7529394230480950349}
+  - component: {fileID: 3583840254500388124}
   m_Layer: 0
   m_Name: protagonist_walkcycle_0
   m_TagString: Untagged
@@ -301,3 +315,25 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!95 &3583840254500388124
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5746438187736358095}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: fdb1cd6a549ca13468a892de0b3215ef, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0

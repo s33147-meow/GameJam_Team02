@@ -10,10 +10,11 @@ public class Command : ScriptableObject {
 		Gather,
 	}
 	[SerializeField] private List<ComboManager.InputDirection> m_requiredCombo;
+	public List<ComboManager.InputDirection> RequiredCombo => m_requiredCombo;
 	public CommandName resultCommand;
 
-	public bool evaluateCommand(List<ComboManager.InputDirection> inputList) {
-		if (m_requiredCombo.Count != 4) {
+	public bool EvaluateCommand(List<ComboManager.InputDirection> inputList) {
+		if (m_requiredCombo.Count != 5) {
 			Debug.LogError("Command required combo count is 4");
 		}
 		return inputList.SequenceEqual(m_requiredCombo);
