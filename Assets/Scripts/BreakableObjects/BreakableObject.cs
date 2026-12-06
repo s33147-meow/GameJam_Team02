@@ -11,6 +11,8 @@ public class BreakableObject : MonoBehaviour {
 	[SerializeField] private bool m_isDestroyed = false;
 	[SerializeField] private SpriteRenderer m_spriteRenderer;
 
+	[SerializeField] private float m_power = 10;
+
 	[SerializeField] private CommandTarget m_commandTarget;
 
 	[SerializeField] private Sprite m_evilSprite, m_brokenSprite;
@@ -49,6 +51,8 @@ public class BreakableObject : MonoBehaviour {
 		m_healthBar.gameObject.SetActive(false);
 		m_spriteRenderer.sprite = m_brokenSprite;
 		m_commandTarget.enabled = false;
+
+		Game.UnitController.FuelPower(m_power);
 	}
 
 	protected virtual void HitEffect(float scale = 1f) {
