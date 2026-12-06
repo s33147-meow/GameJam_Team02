@@ -23,7 +23,7 @@ public class Player : MonoBehaviour {
 	private void Update() {
 
 
-			
+
 
 
 
@@ -68,13 +68,17 @@ public class Player : MonoBehaviour {
 
 	public void OnTriggerEnter2D(Collider2D collision) {
 		if (collision.gameObject.TryGetComponent<CommandTarget>(out CommandTarget target)) {
-			Game.ComboManager.AddCommand(target.Command);
+			Debug.Log(target.command);
+			Game.ComboManager.AddCommand
+				(target.command);
+			target.ShowIconBar();
 		}
 	}
 
 	public void OnTriggerExit2D(Collider2D collision) {
 		if (collision.gameObject.TryGetComponent<CommandTarget>(out CommandTarget target)) {
-			Game.ComboManager.RemoveCommand(target.Command);
+			Game.ComboManager.RemoveCommand(target.command);
+			target.HideIconBar();
 		}
 	}
 }

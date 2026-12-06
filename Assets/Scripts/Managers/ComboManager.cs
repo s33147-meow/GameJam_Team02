@@ -36,7 +36,7 @@ public class ComboManager : MonoBehaviour
 	private List<InputDirection> m_currentCombo;
 	public List<InputDirection> CurrentComboList => m_currentCombo;
 	[ShowInInspector] public int ComboSize => m_currentCombo.Count;
-	[SerializeField] private List<Command> m_allCommands;
+	[SerializeField] private List<Command> m_allCommands = new List<Command>();
 
 	public UnityEvent<Command> eventOnCommand;
 
