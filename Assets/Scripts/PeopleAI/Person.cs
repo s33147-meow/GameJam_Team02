@@ -51,36 +51,36 @@ public class Person : MonoBehaviour {
 	    personState = state;
     }
 
-    private void FixedUpdate() {
-	    if (personState == PersonState.Attacking) {
-		    Attack();
-	    }
-
-	    if (m_attackTimer >= 0) {
-		    m_attackTimer -= Time.fixedDeltaTime;
-		    if (m_attackTimer <= 0) {
-			    m_attackOnCooldown = false;
-		    }
-	    }
-
-    }
+    // private void FixedUpdate() {
+    //  if (personState == PersonState.Attacking) {
+    //   Attack();
+    //  }
+    //
+    //  if (m_attackTimer >= 0) {
+    //   m_attackTimer -= Time.fixedDeltaTime;
+    //   if (m_attackTimer <= 0) {
+    //    m_attackOnCooldown = false;
+    //   }
+    //  }
+    //
+    // }
 
 
     private void Attack() {
-	    Debug.Log("Attack");
-	    if (m_attackOnCooldown) {
-		    return;
-	    }
+	    // Debug.Log("Attack");
+	    // if (m_attackOnCooldown) {
+	    //  return;
+	    // }
 
-	    var collider = Physics2D.OverlapCircle(transform.position, m_attackRange, m_enemyLayer);
-
-	    if (collider != null) {
-		    if (collider.gameObject.TryGetComponent<BreakableObject>(out BreakableObject breakableObject)) {
-			    breakableObject.TakeDamage(m_damageAttack);
-			    m_attackTimer = m_attackSpeed;
-			    m_attackOnCooldown = true;
-		    }
-	    }
+	    // var collider = Physics2D.OverlapCircle(transform.position, m_attackRange, m_enemyLayer);
+	    //
+	    // if (collider != null) {
+	    //  if (collider.gameObject.TryGetComponent<BreakableObject>(out BreakableObject breakableObject)) {
+	    //   breakableObject.TakeDamage(m_damageAttack);
+	    //   m_attackTimer = m_attackSpeed;
+	    //   m_attackOnCooldown = true;
+	    //  }
+	    // }
     }
 
 

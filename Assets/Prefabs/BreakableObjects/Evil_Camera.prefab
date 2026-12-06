@@ -315,9 +315,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c3bc60762144dbd41803d3c07deb35c9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BreakableObject
-  maxHealth: 200
+  m_healthBar: {fileID: 8303626669158419695}
+  m_maxHealth: 200
   m_currentHealth: 0
-  healthBar: {fileID: 8303626669158419695}
+  m_isDestroyed: 0
   spriteRenderer: {fileID: 7188888989536320648}
 --- !u!1 &6771960939685607822
 GameObject:

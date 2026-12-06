@@ -39,6 +39,8 @@ public class UnitController : MonoBehaviour {
 	}
 
 	private void FixedUpdate() {
+		DoUnitMovement();
+
 		switch(m_state) {
 			case HordeState.Following: {
 				m_untilNextRebuild -= Time.fixedDeltaTime;
@@ -65,7 +67,6 @@ public class UnitController : MonoBehaviour {
 			} break;
 		}
 
-		DoUnitMovement();
 	}
 
 	public void AddToHorde(Person person) {
@@ -90,7 +91,7 @@ public class UnitController : MonoBehaviour {
 	public void BeginAttack(BreakableObject target) {
 		m_attacked = target;
 		SendAttack(target.transform.position);
-		SetState(HordeState.Following);
+		SetState(HordeState.Attacking);
 	}
 
 	public void CancelAttack() {
@@ -113,6 +114,7 @@ public class UnitController : MonoBehaviour {
 
 	private void SendAttack(Vector2 attackPosition) {
 		var cellToAttack = m_gridController.CurrentFlowField.GetCellAtPositionFromWorldPosition(attackPosition);
+
 		m_gridController.CurrentFlowField.CreateIntegrationField(cellToAttack);
 		m_gridController.CurrentFlowField.CreateFlowField();
 
