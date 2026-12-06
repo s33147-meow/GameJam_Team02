@@ -1,36 +1,59 @@
-using System;
+using LitMotion;
+using SaintsField.Playa;
 using UnityEngine;
 
 public class BreakableObject : MonoBehaviour {
-	[SerializeField] private int maxHealth = 200;
+    [SerializeField] private BreakableHealthBar m_healthBar;
 
-	public int m_currentHealth;
-	public int CurrentHealth => m_currentHealth;
+	[SerializeField] private int m_maxHealth = 200;
+	[SerializeField] private int m_currentHealth;
+	[SerializeField] private bool m_isDestroyed = false;
 
     [SerializeField] private BreakableHealthBar healthBar;
+	[SerializeField] private SpriteRenderer spriteRenderer;
 
+	private Material m_material;
+	private Vector3 m_orgScale;
 
-
+	[ShowInInspector] public int CurrentHealth => m_currentHealth;
+	public bool IsDestroyed => m_isDestroyed;
 
 	private void Start() {
-		m_currentHealth = maxHealth;
+		m_currentHealth = m_maxHealth;
+		m_material = spriteRenderer.material;
+		m_orgScale = spriteRenderer.transform.localScale;
 	}
 
-	public void TakeDamage(int amount)
-	{
+	public void TakeDamage(int amount) {
 		m_currentHealth -= amount;
-		healthBar.HealthChanged((m_currentHealth/(float)maxHealth));
-		if (m_currentHealth <= 0)
-		{
+		m_healthBar.HealthChanged(m_currentHealth / (float)m_maxHealth);
+
+		HitEffect();
+
+		if (m_currentHealth <= 0) {
 			m_currentHealth = 0;
-
-
 			DestroyObject();
 		}
 	}
 
-	public void DestroyObject()
-	{
-		Destroy(gameObject);
+	public void DestroyObject() {
+		gameObject.SetActive(false);
+		m_isDestroyed = true;
+	}
+
+	private void HitEffect() {
+		LMotion.Create(0.0f, 1.0f, 0.02f).WithOnComplete
+			(() => LMotion.Create(1.0f, 0.0f, 0.01f).Bind(x => {
+				m_material.SetFloat("_FlashFactor", x);
+			})).Bind(x => {
+				m_material.SetFloat("_FlashFactor", x);
+		});
+
+		LMotion.Create(1.0f, 1.1f, 0.02f).WithOnComplete
+			(()=>LMotion.Create(1.1f, 1.0f, 0.01f).Bind(x => {
+				spriteRenderer.transform.localScale = m_orgScale * x;
+			})).Bind(x => {
+				spriteRenderer.transform.localScale = m_orgScale * x;
+		});
 	}
 }
