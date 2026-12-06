@@ -38,8 +38,17 @@ TagManager:
   - 
   - 
   m_SortingLayers:
+  - name: Floor
+    uniqueID: 4103425223
+    locked: 0
+  - name: Building
+    uniqueID: 4125710961
+    locked: 0
   - name: Default
     uniqueID: 0
+    locked: 0
+  - name: tall buildings
+    uniqueID: 3803196059
     locked: 0
   m_RenderingLayers:
   - Default

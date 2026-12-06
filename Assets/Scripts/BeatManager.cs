@@ -17,6 +17,7 @@ public class BeatManager : MonoBehaviour {
 	[Layout("Visualizer", ELayout.TitleBox)][SerializeField] private Transform m_beatVisualizer;
 	[Layout("Visualizer", ELayout.TitleBox)] [SerializeField] private AnimationCurve m_beatVisualizerCurve;
 
+	[Layout("Song", ELayout.TitleBox)] [SerializeField] private MusicManager m_musicManager;
 	[Layout("Song", ELayout.TitleBox)] [SerializeField] private double m_bpm = 133.0;
 
 	[Layout("Timings", ELayout.TitleBox)] [SerializeField, Range(0, 1)] private float m_okWindow = 0.24f, m_perfectWindow = 0.10f;
@@ -26,6 +27,7 @@ public class BeatManager : MonoBehaviour {
 	[SerializeField, ReadOnly] private double m_startTime;
 
 	public UnityEvent eventOnBeat;
+	public UnityEvent eventOnTime;
 	private int m_lastCheckedBeat;
 
 	[ShowInInspector] public double SongTime => Time - m_startTime;
@@ -47,6 +49,7 @@ public class BeatManager : MonoBehaviour {
 #if UNITY_EDITOR
 		Game.PlayerInput.eventCommandDown.AddListener(() => {
 			Game.TextIndicator.Indicate(m_beatVisualizer.transform.position + Vector3.up, GetTimeJudgement().ToString(), 0.3f);
+			if (IsOnTime()) eventOnTime.Invoke();
 		});
 #endif
 	}

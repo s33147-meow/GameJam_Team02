@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3743fdeecfc4eaf49860fff368e0e49c, type: 3}
+  m_Name: HitSex
+  m_EditorClassIdentifier: Assembly-CSharp::Sound.RandomSex
+  group: {fileID: 24300002, guid: e40b56e154f067148b4ea2294df350c1, type: 2}
+  soundPriority: 0
+  clips:
+  - {fileID: 11400000, guid: eb270bb97f2d0cf4fa3f1d8596e9915a, type: 2}
+  - {fileID: 11400000, guid: 0c2fc4654901f4c498f4d1b415a1896c, type: 2}
+  - {fileID: 11400000, guid: b064e0c573aeba144a167d2b62712d29, type: 2}
+  - {fileID: 11400000, guid: c7573fd5e132b0143835b33f599ed5a7, type: 2}
+  preventDoubleRandom: 0
