@@ -1,0 +1,131 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!244 &-4388427338004474048
+AudioMixerEffectController:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 
+  m_EffectID: e4e7b5187c6b67645bafa2048eaa346f
+  m_EffectName: Highpass Simple
+  m_MixLevel: 15dbe22d763fa5849b524a7c1bfcdcb5
+  m_Parameters:
+  - m_ParameterName: Cutoff freq
+    m_GUID: ddd174830402cc248b0f76554571dac1
+  m_SendTarget: {fileID: 0}
+  m_EnableWetMix: 0
+  m_Bypass: 0
+--- !u!241 &24100000
+AudioMixerController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: SFX
+  m_OutputGroup: {fileID: 0}
+  m_MasterGroup: {fileID: 24300002}
+  m_Snapshots:
+  - {fileID: 24500006}
+  m_StartSnapshot: {fileID: 24500006}
+  m_SuspendThreshold: -80
+  m_EnableSuspend: 1
+  m_UpdateMode: 0
+  m_ExposedParameters: []
+  m_AudioMixerGroupViews:
+  - guids:
+    - a8251cd40a32f1d4295c4add5ecb05c2
+    name: View
+  m_CurrentViewIndex: 0
+  m_TargetSnapshot: {fileID: 24500006}
+--- !u!243 &24300002
+AudioMixerGroupController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Master
+  m_AudioMixer: {fileID: 24100000}
+  m_GroupID: a8251cd40a32f1d4295c4add5ecb05c2
+  m_Children: []
+  m_Volume: 4af454fddea9ea64fbdaf69df94a8da1
+  m_Pitch: 20a899c1cc49a9641a3438a58525573a
+  m_Send: 00000000000000000000000000000000
+  m_Effects:
+  - {fileID: 24400004}
+  - {fileID: 6966910506641807417}
+  - {fileID: -4388427338004474048}
+  m_UserColorIndex: 0
+  m_Mute: 0
+  m_Solo: 0
+  m_BypassEffects: 0
+--- !u!244 &24400004
+AudioMixerEffectController:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 
+  m_EffectID: cddba9f2537cd1b409c77d40ce0b3f61
+  m_EffectName: Attenuation
+  m_MixLevel: e124d8425c1469649a9510a8fbd88e1f
+  m_Parameters: []
+  m_SendTarget: {fileID: 0}
+  m_EnableWetMix: 0
+  m_Bypass: 0
+--- !u!245 &24500006
+AudioMixerSnapshotController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Snapshot
+  m_AudioMixer: {fileID: 24100000}
+  m_SnapshotID: 433e6464d13091d4d83cc71fc5d37228
+  m_FloatValues:
+    ddd174830402cc248b0f76554571dac1: 3277
+    88a0bd39100bdcc4d8dfead979bd767d: -1137
+    4af454fddea9ea64fbdaf69df94a8da1: -1.8
+  m_TransitionOverrides: {}
+--- !u!244 &6966910506641807417
+AudioMixerEffectController:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 
+  m_EffectID: c2474b9a852aae54ba95d4bdfbaa51ce
+  m_EffectName: SFX Reverb
+  m_MixLevel: bfec3a3bf86c68b4893855daa5022949
+  m_Parameters:
+  - m_ParameterName: Dry Level
+    m_GUID: 88a0bd39100bdcc4d8dfead979bd767d
+  - m_ParameterName: Room
+    m_GUID: 2bd041ee56ce7dd43a3fe55edf9869c2
+  - m_ParameterName: Room HF
+    m_GUID: 5455dc5c96e4149448c3ae28938446a3
+  - m_ParameterName: Decay Time
+    m_GUID: 86dab23061e80144da162bd68c8d98eb
+  - m_ParameterName: Decay HF Ratio
+    m_GUID: 3f1287df5b91abd42ad8092d3dd2e6e2
+  - m_ParameterName: Reflections
+    m_GUID: b199252ffbd614449902f5b931377767
+  - m_ParameterName: Reflect Delay
+    m_GUID: 04b2670dacba5164381d98d6c3fc9b48
+  - m_ParameterName: Reverb
+    m_GUID: feb6bea24314c6947b353b8349404c3c
+  - m_ParameterName: Reverb Delay
+    m_GUID: 6fde48601d68fb04c839ab695498d82e
+  - m_ParameterName: Diffusion
+    m_GUID: d5206c13044fe6d48865f754bccc77cd
+  - m_ParameterName: Density
+    m_GUID: 7e13e5956def7fb48b45170434fa838e
+  - m_ParameterName: HF Reference
+    m_GUID: 41748c4f89373a74dac38632a0079e7b
+  - m_ParameterName: Room LF
+    m_GUID: 93984530ba5f72e4299ef2016cede6e0
+  - m_ParameterName: LF Reference
+    m_GUID: d3be4c491d5b2564ab571d8ca006af33
+  m_SendTarget: {fileID: 0}
+  m_EnableWetMix: 0
+  m_Bypass: 0

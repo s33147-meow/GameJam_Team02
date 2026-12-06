@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3743fdeecfc4eaf49860fff368e0e49c, type: 3}
+  m_Name: WalkSounds
+  m_EditorClassIdentifier: Assembly-CSharp::Sound.RandomSex
+  group: {fileID: 24300002, guid: 02927c1454731194aad69aaa2063efe1, type: 2}
+  soundPriority: 0
+  clips:
+  - {fileID: 11400000, guid: 1e8f1690fd8f1ea44b92cad979561b38, type: 2}
+  - {fileID: 11400000, guid: f4bddaf155bf33745a4e7f49cff2ad8e, type: 2}
+  preventDoubleRandom: 1

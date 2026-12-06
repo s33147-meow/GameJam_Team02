@@ -50,6 +50,7 @@ MonoBehaviour:
   m_baseSecondLayerVolume: 0.25
   m_baseLayer: {fileID: 4572701390559260975}
   m_secondLayer: {fileID: 3649760436181122403}
+  m_musicFactor: 0
 --- !u!1 &7355414782336623106
 GameObject:
   m_ObjectHideFlags: 0
@@ -91,7 +92,7 @@ AudioSource:
   m_GameObject: {fileID: 7355414782336623106}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: 24300002, guid: 765d7607f7a65134e8f92a4f28aa3218, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 9255db5513c9cd941a513066e3d1b594, type: 3}
   m_PlayOnAwake: 0
@@ -220,7 +221,7 @@ AudioSource:
   m_GameObject: {fileID: 8671009065547889626}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: 24300002, guid: 765d7607f7a65134e8f92a4f28aa3218, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: a6f71dc3a9b64554898e2d21480f8f81, type: 3}
   m_PlayOnAwake: 0
