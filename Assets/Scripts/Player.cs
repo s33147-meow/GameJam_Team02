@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class Player : MonoBehaviour {
 	private PlayerInput m_playerInput;
@@ -15,7 +16,9 @@ public class Player : MonoBehaviour {
 	}
 
 	private void Update() {
-
+		if(Keyboard.current?.spaceKey.wasPressedThisFrame ?? false) {
+			Game.UnitController.BeginAttack(GameObject.FindFirstObjectByType<BreakableObject>());
+		}
 	}
 
 	private void FixedUpdate() {
