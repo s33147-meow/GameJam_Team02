@@ -17,7 +17,6 @@ public class BeatManager : MonoBehaviour {
 	[Layout("Visualizer", ELayout.TitleBox)][SerializeField] private Transform m_beatVisualizer;
 	[Layout("Visualizer", ELayout.TitleBox)] [SerializeField] private AnimationCurve m_beatVisualizerCurve;
 
-	[Layout("Song", ELayout.TitleBox)] [SerializeField] private AudioSource m_audioSource;
 	[Layout("Song", ELayout.TitleBox)] [SerializeField] private double m_bpm = 133.0;
 
 	[Layout("Timings", ELayout.TitleBox)] [SerializeField, Range(0, 1)] private float m_okWindow = 0.24f, m_perfectWindow = 0.10f;
@@ -56,7 +55,7 @@ public class BeatManager : MonoBehaviour {
 	public void GameStart() {
 		m_isRunning = true;
 		m_startTime = AudioSettings.dspTime + 0.1;
-		m_audioSource.PlayScheduled(m_startTime);
+		MusicManager.instance.StartMusic(m_startTime);
 		m_lastCheckedBeat = CurrentBeat;
 	}
 
