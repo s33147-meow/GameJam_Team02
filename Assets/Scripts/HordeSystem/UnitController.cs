@@ -25,6 +25,9 @@ public class UnitController : MonoBehaviour {
 	[SerializeField] private float m_damageBaseRate;
 	[SerializeField] private AnimationCurve m_damageRatePerPerson;
 
+	[SerializeField] private float m_loseInterestTime = 1;
+	private float m_timeSinceLastAttack;
+
 	private int m_lastBeat = -1;
 
 
@@ -70,6 +73,15 @@ public class UnitController : MonoBehaviour {
 			} break;
 		}
 
+
+		if(m_peopleUnderControl.Count > 0) {
+			m_timeSinceLastAttack += Time.fixedDeltaTime;
+		}
+
+		if(m_timeSinceLastAttack >= m_loseInterestTime) {
+			RemoveFromHorde(m_peopleUnderControl[Random.Range(0, m_peopleUnderControl.Count)]);
+			m_timeSinceLastAttack = 0;
+		}
 	}
 
 	public void AddToHorde(Person person) {
@@ -88,7 +100,7 @@ public class UnitController : MonoBehaviour {
 
 	public void RemoveFromHorde(Person person) {
 		m_peopleUnderControl.Remove(person);
-		person.SwitchState(Person.PersonState.Calm);
+		person.SwitchState(Person.PersonState.LostInterest);
 	}
 
 	public void BeginAttack(BreakableObject target) {

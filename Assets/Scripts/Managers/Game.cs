@@ -24,6 +24,9 @@ public class Game : MonoBehaviour {
 	[SerializeField] private UnitController m_unitController;
 	public static UnitController UnitController => m_instance.m_unitController;
 
+	[SerializeField] private MusicManager m_musicManager;
+	public static MusicManager MusicManager => m_instance.m_musicManager;
+
 	private void Awake() {
 		if (m_instance != null) {
 			Destroy(gameObject);

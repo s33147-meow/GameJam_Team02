@@ -58,7 +58,7 @@ public class BeatManager : MonoBehaviour {
 	public void GameStart() {
 		m_isRunning = true;
 		m_startTime = AudioSettings.dspTime + 0.1;
-		m_musicManager.StartMusic(m_startTime);
+		Game.MusicManager.StartMusic(m_startTime);
 		m_lastCheckedBeat = CurrentBeat;
 	}
 
