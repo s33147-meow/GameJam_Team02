@@ -32,6 +32,8 @@ public class UnitController : MonoBehaviour {
 	[SerializeField] private float m_powerDrain = 1;
 
 	[SerializeField] private float m_power;
+	[SerializeField] private float m_minPersonPower = 100;
+	[SerializeField] private float m_powerPerUnit = 0.3f;
 	[SerializeField] private float m_maxPower;
 	public float Power => m_power;
 
@@ -100,9 +102,11 @@ public class UnitController : MonoBehaviour {
 			} break;
 		}
 
+		if(m_power < m_minPersonPower) {
+			m_timeSinceLastAttack += Time.fixedDeltaTime;
+		}
 
 		if(m_power <= 0) {
-			m_timeSinceLastAttack += Time.fixedDeltaTime;
 			m_power = 0;
 
 			if(m_peopleUnderControl.Count == 0) {
@@ -121,7 +125,7 @@ public class UnitController : MonoBehaviour {
 	}
 
 	public void FuelPower(float power) {
-		float val = power * m_peopleUnderControl.Count;
+		float val = power * m_peopleUnderControl.Count * m_powerPerUnit;
 		m_power += val;
 		m_power = Mathf.Clamp(m_power, 0, m_maxPower);
 		Game.PlayerHUD.BeatBar.SetFill(m_power / m_maxPower);
