@@ -31,4 +31,6 @@ public class CommandTarget: MonoBehaviour {
     public void TriggerCommand(Player player) {
 	    OnCommandTriggered.Invoke(player);
     }
+
+
 }
