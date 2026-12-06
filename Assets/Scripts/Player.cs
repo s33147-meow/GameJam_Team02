@@ -13,6 +13,13 @@ public class Player : MonoBehaviour {
 	public  Rigidbody2D PlayerRigidbody => m_playerRigidbody;
 	private CircleCollider2D m_playerRangeCollider;
 
+
+
+
+	private float CircleRadius = 7;
+
+
+
 	private void Start() {
 		m_playerRigidbody.gravityScale = 0;
 		m_playerInput = Game.PlayerInput;
@@ -37,6 +44,7 @@ public class Player : MonoBehaviour {
 
 
 	public void OnTriggerEnter2D(Collider2D collision) {
+		Debug.Log("OnTriggerEnter2D" + collision.gameObject.name);
 		if (collision.gameObject.TryGetComponent<CommandTarget>(out CommandTarget target) && target.enabled) {
 			Game.ComboManager.AddCommand(target.command);
 			target.ShowIconBar();
@@ -49,4 +57,18 @@ public class Player : MonoBehaviour {
 			target.HideIconBar();
 		}
 	}
+
+	public void RecruteAll() {
+
+		Collider2D[] colliders = Physics2D.OverlapCircleAll(transform.position, CircleRadius);
+		foreach (Collider2D collider in colliders) {
+			if (collider.gameObject.TryGetComponent<Person>(out Person person)) {
+				person.RecruteMe();
+			}
+		}
+
+	}
+
+
+
 }
