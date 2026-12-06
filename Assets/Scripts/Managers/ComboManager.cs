@@ -94,12 +94,13 @@ public class ComboManager : MonoBehaviour
 			}
 		}
 		m_currentCombo.Clear();
-		Game.PlayerHUD.ComboDisplay.ResetBar();
 		if (m_currCommand == null) {
+			Game.PlayerHUD.ComboDisplay.ResetBar();
 			Debug.Log("No such command");
 			return;
 		}
 
+		Game.PlayerHUD.ComboDisplay.ApplyBar();
 		eventOnCommand.Invoke(m_currCommand);
 		//Debug.Log($"Combo Command {m_currCommand.name}");
 	}

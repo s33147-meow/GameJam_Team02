@@ -1,3 +1,5 @@
+using LitMotion;
+using LitMotion.Extensions;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -7,8 +9,10 @@ public class ComboDisplay : MonoBehaviour {
 	private int index = 0;
 	public Image[]	m_images = new Image[4];
 
+	private Vector3 m_orgScale;
 
 	void Start() {
+		m_orgScale = m_images[0].transform.parent.localScale;
 		ResetBar();
 	}
 
@@ -36,13 +40,27 @@ public class ComboDisplay : MonoBehaviour {
 		index++;
 	}
 
+	public void ApplyBar() {
+		index = 0;
+		foreach (var image in m_images) {
+			image.gameObject.SetActive(false);
+		}
+
+		LMotion.Create(1.0f, 1.1f, 0.1f)
+				.WithLoops(2, LoopType.Yoyo)
+				.Bind(x => {
+					m_images[0].transform.parent.localScale = m_orgScale * x;
+				});
+	}
 
 	public void ResetBar() {
 		index = 0;
-		foreach (var image in m_images)
-		{
+		foreach (var image in m_images) {
 			image.gameObject.SetActive(false);
 		}
+
+		LMotion.Shake.Create(Vector3.zero, new Vector3(40f, 40f, 0f), 0.5f)
+			.BindToLocalPosition(m_images[0].transform.parent);
 	}
 
 	public void InsertInput(ComboManager.InputDirection direction) {

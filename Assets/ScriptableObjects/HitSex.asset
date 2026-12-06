@@ -19,4 +19,4 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 0c2fc4654901f4c498f4d1b415a1896c, type: 2}
   - {fileID: 11400000, guid: b064e0c573aeba144a167d2b62712d29, type: 2}
   - {fileID: 11400000, guid: c7573fd5e132b0143835b33f599ed5a7, type: 2}
-  preventDoubleRandom: 0
+  preventDoubleRandom: 1

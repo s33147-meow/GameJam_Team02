@@ -50,5 +50,8 @@ TagManager:
   - name: tall buildings
     uniqueID: 3803196059
     locked: 0
+  - name: UI
+    uniqueID: 3298295673
+    locked: 0
   m_RenderingLayers:
   - Default
