@@ -6,7 +6,7 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class MainMenuManager : MonoBehaviour {
-	[SerializeField] private SceneReference gameScene;
+
 
 
 	[SerializeField] private ClipSex m_audioClip;
@@ -31,7 +31,7 @@ public class MainMenuManager : MonoBehaviour {
 
 	void LoadGameScene() {
 		m_audioClip.Play(transform.position);
-		//SceneManager.LoadScene(gameScene.name);
+		SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
 	}
 
 	public void SwapCreditsVisibility() {
