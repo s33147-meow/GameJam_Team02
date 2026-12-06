@@ -12,6 +12,9 @@ public class PlayerAnimator : MonoBehaviour
     [SerializeField] private SpriteRenderer m_spriteRenderer;
 
 
+
+
+
     bool m_isWalking => player.PlayerRigidbody.linearVelocity.magnitude > 0;
 
 
@@ -23,7 +26,10 @@ public class PlayerAnimator : MonoBehaviour
 	    m_spriteRenderer.transform.localScale = new Vector3(1 * Mathf.Sign(player.PlayerRigidbody.linearVelocity.x), 1, 1);
     }
 
-
+    public void HitAPose(int pose)
+    {
+	    m_playerAnimator.SetTrigger(("pose_"+pose));
+    }
 
 
 
