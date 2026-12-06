@@ -25,6 +25,8 @@ public class UnitController : MonoBehaviour {
 	[SerializeField] private float m_damageBaseRate;
 	[SerializeField] private AnimationCurve m_damageRatePerPerson;
 
+	[SerializeField] private float m_powerDrain = 1;
+
 	[SerializeField] private float m_power;
 	[SerializeField] private float m_maxPower;
 	public float Power => m_power;
@@ -58,6 +60,8 @@ public class UnitController : MonoBehaviour {
 
 	private void FixedUpdate() {
 		DoUnitMovement();
+
+		m_power -= Time.fixedTime * m_powerDrain;
 
 		switch(m_state) {
 			case HordeState.Following: {
@@ -105,7 +109,7 @@ public class UnitController : MonoBehaviour {
 		float val = power * m_peopleUnderControl.Count;
 		m_power += val;
 		m_power = Mathf.Clamp(m_power, 0, m_maxPower);
-		Game.PlayerHUD.BeatBar.SetFill(val);
+		Game.PlayerHUD.BeatBar.SetFill(m_power / m_maxPower);
 		Game.PlayerHUD.BeatBar.Bop(val);
 	}
 

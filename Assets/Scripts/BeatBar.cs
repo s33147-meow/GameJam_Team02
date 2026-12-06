@@ -10,12 +10,14 @@ public class BeatBar : MonoBehaviour {
 	[SerializeField] private float m_fill = 0;
 
 	private Vector3 m_orgPos;
+	private Vector3 m_orgScale;
 
 	[SerializeField] private Sprite[] m_sprites;
 	[SerializeField] private Image m_img;
 
 	private void Start() {
 		m_orgPos = m_img.transform.localPosition;
+		m_orgScale = m_img.transform.localScale;
 	}
 
 	public void SetFill(float n) {
@@ -28,7 +30,7 @@ public class BeatBar : MonoBehaviour {
 	}
 
 	public void Bop(float val = 0f) {
-		LMotion.Punch.Create(Vector3.one, Vector3.one * 1.5f, 0.3f)
-			.BindToTransformLocalScale(m_img.transform);
+		LMotion.Punch.Create(m_orgScale, m_orgScale * 1.1f, 0.2f)
+			.BindToLocalScale(m_img.transform);
 	}
 }
