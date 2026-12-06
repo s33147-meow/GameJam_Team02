@@ -71,6 +71,8 @@ public class ComboManager : MonoBehaviour
 		m_missedBeats = 0;
 		if (m_beatManager.IsOnTime() && m_lastPlayedBeat != m_beatManager.CurrentBeat) {
 			m_currentCombo.Add(direction);
+			//UI
+			Game.PlayerHUD.ComboDisplay.InsertInput(direction);
 
 			if (m_currentCombo.Count == 4) {
 				EvaluateCombo();
@@ -91,7 +93,7 @@ public class ComboManager : MonoBehaviour
 			}
 		}
 		m_currentCombo.Clear();
-
+		Game.PlayerHUD.ComboDisplay.ResetBar();
 		if (m_currCommand == null) {
 			Debug.Log("No such command");
 			return;
@@ -104,7 +106,7 @@ public class ComboManager : MonoBehaviour
 	private void DropCombo() {
 		m_missedBeats = 0;
 		m_currentCombo.Clear();
-
+		Game.PlayerHUD.ComboDisplay.ResetBar();
 		Debug.Log("Combo Dropped");
 	}
 
@@ -127,5 +129,7 @@ public class ComboManager : MonoBehaviour
 
 	private void ExecuteCommand(Command command) {
 		command.target.TriggerCommand(Game.Player);
+
+
 	}
 }
