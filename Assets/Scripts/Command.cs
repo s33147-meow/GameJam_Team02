@@ -12,7 +12,7 @@ public class Command : ScriptableObject {
 	[SerializeField] private List<ComboManager.InputDirection> m_requiredCombo;
 	public CommandName resultCommand;
 
-	public bool evaluateCommand(List<ComboManager.InputDirection> inputList) {
+	public bool EvaluateCommand(List<ComboManager.InputDirection> inputList) {
 		if (m_requiredCombo.Count != 4) {
 			Debug.LogError("Command required combo count is 4");
 		}
