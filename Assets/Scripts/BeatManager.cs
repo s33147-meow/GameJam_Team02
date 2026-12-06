@@ -38,9 +38,9 @@ public class BeatManager : MonoBehaviour {
 	[ShowInInspector] public double CurrentBeatProgress => CurrentBeatTime / SecondsPerBeat;
 
 	private void OnGUI() {
-		GUILayout.Label($"Current Beat = {CurrentBeat}");
-		GUILayout.Label($"Current Beat % = {CurrentBeatProgress}");
-		GUILayout.Label($"Current Time = {Time}");
+		// GUILayout.Label($"Current Beat = {CurrentBeat}");
+		// GUILayout.Label($"Current Beat % = {CurrentBeatProgress}");
+		// GUILayout.Label($"Current Time = {Time}");
 	}
 
 	private void Start() {
@@ -53,14 +53,16 @@ public class BeatManager : MonoBehaviour {
 	}
 
 	private void TestClk() {
-		Game.TextIndicator.Indicate(m_beatVisualizer.transform.position + Vector3.up, GetTimeJudgement().ToString(), 0.3f);
+		if(!IsOnTime()) {
+			Game.TextIndicator.Indicate(Game.Player.transform.position + Vector3.up, "nope!", 0.3f);
+		}
 		if (IsOnTime()) eventOnTime.Invoke();
 	}
 
 
 	public void GameStart() {
 		m_isRunning = true;
-		m_startTime = AudioSettings.dspTime + 0.1;
+		m_startTime = AudioSettings.dspTime + 0.3;
 		Game.MusicManager.StartMusic(m_startTime);
 		m_lastCheckedBeat = CurrentBeat;
 	}
@@ -123,7 +125,7 @@ public class BeatManager : MonoBehaviour {
 
 	private void Update() {
 		if(!m_isRunning) return;
-		m_beatVisualizer.localScale = Vector2.one * Mathf.Lerp(0.7f, 1f, m_beatVisualizerCurve.Evaluate(1 - (float)(GetTimeFromNearestBeat(Time) / (SecondsPerBeat / 2))));
+		// m_beatVisualizer.localScale = Vector2.one * Mathf.Lerp(0.7f, 1f, m_beatVisualizerCurve.Evaluate(1 - (float)(GetTimeFromNearestBeat(Time) / (SecondsPerBeat / 2))));
 
 		if (m_lastCheckedBeat != CurrentBeat) {
 			eventOnBeat.Invoke();

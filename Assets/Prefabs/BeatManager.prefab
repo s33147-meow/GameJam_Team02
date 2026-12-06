@@ -174,8 +174,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cdd1429f6e645faf4a99e2c6804c968f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BeatManager
-  m_isRunning: 0
-  m_audioSource: {fileID: 6531139992755697240}
-  m_bpm: 70
-  m_startTime: 0
   m_beatVisualizer: {fileID: 0}
+  m_beatVisualizerCurve:
+    serializedVersion: 2
+    m_Curve: []
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  m_musicManager: {fileID: 0}
+  m_bpm: 70
+  m_okWindow: 0.6
+  m_perfectWindow: 0.45
+  m_timeOffset: 0
+  m_isRunning: 0
+  m_startTime: 0
+  eventOnBeat:
+    m_PersistentCalls:
+      m_Calls: []
+  eventOnTime:
+    m_PersistentCalls:
+      m_Calls: []

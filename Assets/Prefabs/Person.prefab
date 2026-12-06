@@ -433,10 +433,11 @@ MonoBehaviour:
   m_enemyLayer:
     serializedVersion: 2
     m_Bits: 128
-  m_moveSpeed: 5
-  m_moveSpeedRandom: 0.4
+  m_moveSpeed: 4
+  m_moveSpeedRandom: 1
   m_turningSpeed: 5
   m_lostInterestTime: 2
+  m_convincePower: 100
   m_calloutsGainInterest:
   - 'hell yeah! '
   - lets go!

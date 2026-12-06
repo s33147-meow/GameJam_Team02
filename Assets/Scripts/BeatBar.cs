@@ -30,7 +30,7 @@ public class BeatBar : MonoBehaviour {
 	}
 
 	public void Bop(float val = 0f) {
-		LMotion.Punch.Create(m_orgScale, m_orgScale * 1.1f, 0.2f)
-			.BindToLocalScale(m_img.transform);
+		// LMotion.Shake.Create(m_orgScale, m_orgScale * 1.1f, 0.2f)
+		// 	.BindToLocalScale(m_img.transform);
 	}
 }

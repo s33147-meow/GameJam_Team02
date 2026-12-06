@@ -61,7 +61,7 @@ public class UnitController : MonoBehaviour {
 	private void FixedUpdate() {
 		DoUnitMovement();
 
-		m_power -= Time.fixedTime * m_powerDrain;
+		m_power -= Time.fixedDeltaTime * m_powerDrain;
 
 		switch(m_state) {
 			case HordeState.Following: {
@@ -96,6 +96,7 @@ public class UnitController : MonoBehaviour {
 
 		if(m_power <= 0) {
 			m_timeSinceLastAttack += Time.fixedDeltaTime;
+			m_power = 0;
 		} else {
 			m_timeSinceLastAttack = 0;
 		}
@@ -104,6 +105,8 @@ public class UnitController : MonoBehaviour {
 			RemoveFromHorde(m_peopleUnderControl[Random.Range(0, m_peopleUnderControl.Count)]);
 			m_timeSinceLastAttack = 0;
 		}
+
+		Game.PlayerHUD.BeatBar.SetFill(m_power / m_maxPower);
 	}
 
 	public void FuelPower(float power) {

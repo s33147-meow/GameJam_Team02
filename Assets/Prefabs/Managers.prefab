@@ -239,15 +239,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UnitController
   m_gridController: {fileID: 6391345364422396054}
-  m_peopleUnderControl:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  m_peopleUnderControl: []
   m_state: 0
   m_rebuildInterval: 0.5
   s: {fileID: 2473357427022717733}
@@ -280,7 +272,10 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-  m_loseInterestTime: 10
+  m_powerDrain: 15
+  m_power: 400
+  m_maxPower: 1000
+  m_loseInterestTime: 5
 --- !u!1 &8460242113289868030
 GameObject:
   m_ObjectHideFlags: 0
@@ -339,16 +334,12 @@ PrefabInstance:
       value: 150
       objectReference: {fileID: 0}
     - target: {fileID: 4403243548843180786, guid: 4e5e014809a88bac485df0b6e3f9ff57, type: 3}
-      propertyPath: m_okWindow
-      value: 0.728
-      objectReference: {fileID: 0}
-    - target: {fileID: 4403243548843180786, guid: 4e5e014809a88bac485df0b6e3f9ff57, type: 3}
       propertyPath: m_timeOffset
       value: 0.012
       objectReference: {fileID: 0}
     - target: {fileID: 4403243548843180786, guid: 4e5e014809a88bac485df0b6e3f9ff57, type: 3}
-      propertyPath: m_perfectWindow
-      value: 0.5
+      propertyPath: m_beatVisualizer
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 4403243548843180786, guid: 4e5e014809a88bac485df0b6e3f9ff57, type: 3}
       propertyPath: m_beatVisualizerCurve.m_Curve.Array.size

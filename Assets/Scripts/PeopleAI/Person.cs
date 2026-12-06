@@ -20,6 +20,8 @@ public class Person : MonoBehaviour {
 	[SerializeField] private float m_turningSpeed = 5f;
 	[SerializeField] private float m_lostInterestTime = 2f;
 
+	[SerializeField] private float m_convincePower = 200f;
+
 	[SerializeField] private string[] m_calloutsGainInterest, m_calloutsLooseInterest;
 
 	[SerializeField] private CommandTarget m_commandTarget;
@@ -46,12 +48,12 @@ public class Person : MonoBehaviour {
 		m_personAnimator.SetBool("isAttacking", false);
 	    switch (state) {
 		    case PersonState.Calm: {
-				if(m_state is PersonState.Calm or PersonState.LostInterest) SetRandomColor(m_colorDefault);
+				if(m_state is not PersonState.Calm or PersonState.LostInterest) SetRandomColor(m_colorDefault);
 				m_commandTarget.enabled = true;
 		    } break;
 
 		    case PersonState.Following: {
-				if(m_state is PersonState.Attacking or PersonState.Following) SetRandomColor(m_colorHorde);
+				if(m_state is not PersonState.Attacking or PersonState.Following) SetRandomColor(m_colorHorde);
 				m_commandTarget.enabled = false;
 
 				if(Random.Range(0,1f) > 0.5f)
@@ -59,12 +61,12 @@ public class Person : MonoBehaviour {
 			} break;
 
 		    case PersonState.Attacking: {
-				if(m_state is PersonState.Attacking or PersonState.Following) SetRandomColor(m_colorHorde);
+				if(m_state is not PersonState.Attacking or PersonState.Following) SetRandomColor(m_colorHorde);
 				m_personAnimator.SetBool("isAttacking", true);
 			} break;
 
 			case PersonState.LostInterest: {
-				if(m_state is PersonState.Calm or PersonState.LostInterest) SetRandomColor(m_colorDefault);
+				if(m_state is not PersonState.Calm or PersonState.LostInterest) SetRandomColor(m_colorDefault);
 
 				if(Random.Range(0,1f) > 0.5f)
 				Game.TextIndicator.Indicate(transform.position, m_calloutsLooseInterest[Random.Range(0, m_calloutsLooseInterest.Length)], 2f);
@@ -101,7 +103,11 @@ public class Person : MonoBehaviour {
 	}
 
 	public void RecruteMe() {
-		Game.UnitController.AddToHorde(this);
+		if(Mathf.Clamp(Game.UnitController.Power / m_convincePower, 0, 1) > Random.Range(0, 0.5f))
+			Game.UnitController.AddToHorde(this);
+		else {
+			Game.TextIndicator.Indicate(transform.position, m_calloutsLooseInterest[Random.Range(0, m_calloutsLooseInterest.Length)], 2f);
+		}
 	}
 
 }
