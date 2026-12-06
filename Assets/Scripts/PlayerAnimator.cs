@@ -7,7 +7,7 @@ public class PlayerAnimator : MonoBehaviour
     [SerializeField] private Player player;
 
 
-    bool m_isWalking => player.
+   // bool m_isWalking => player
 
 
 
