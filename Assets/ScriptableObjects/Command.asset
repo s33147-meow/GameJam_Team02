@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 981ab6c5b681e5a4381c7c5f2412f08e, type: 3}
   m_Name: Command
   m_EditorClassIdentifier: Assembly-CSharp::Command
-  m_requiredCombo: 03000000030000000300000003000000
+  m_requiredCombo: 03000000040000000300000003000000
   resultCommand: 1
