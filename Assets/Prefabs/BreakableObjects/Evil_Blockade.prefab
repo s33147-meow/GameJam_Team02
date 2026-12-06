@@ -703,7 +703,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7363575895622125747}
   - component: {fileID: 8549413169947487000}
-  - component: {fileID: 6628669689913717290}
+  - component: {fileID: 3087165472985216849}
   - component: {fileID: 1078145663667966418}
   - component: {fileID: 9183364136650279505}
   m_Layer: 7
@@ -758,7 +758,7 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 7
---- !u!114 &6628669689913717290
+--- !u!114 &3087165472985216849
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -767,9 +767,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 6111311647594678064}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c3bc60762144dbd41803d3c07deb35c9, type: 3}
+  m_Script: {fileID: 11500000, guid: 064cd79f7ec73474e8818cf2ea426ffc, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BreakableObject
+  m_EditorClassIdentifier: Assembly-CSharp::BreakableBarrier
   m_healthBar: {fileID: 5130849807596631316}
   m_maxHealth: 400
   m_maxAttackRange: 4
@@ -779,6 +779,7 @@ MonoBehaviour:
   m_commandTarget: {fileID: 1078145663667966418}
   m_evilSprite: {fileID: -7013959829096766659, guid: 2f50448fb8d32fc46adac9c6f9cb09cf, type: 3}
   m_brokenSprite: {fileID: -9086494732332794288, guid: 2f50448fb8d32fc46adac9c6f9cb09cf, type: 3}
+  m_collider: {fileID: 9183364136650279505}
 --- !u!114 &1078145663667966418
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -796,8 +797,8 @@ MonoBehaviour:
   OnCommandTriggered:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 6628669689913717290}
-        m_TargetAssemblyTypeName: BreakableObject, Assembly-CSharp
+      - m_Target: {fileID: 3087165472985216849}
+        m_TargetAssemblyTypeName: BreakableBarrier, Assembly-CSharp
         m_MethodName: Provoke
         m_Mode: 0
         m_Arguments:
