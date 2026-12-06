@@ -83,6 +83,7 @@ MonoBehaviour:
   m_currentHealth: 0
   m_isDestroyed: 0
   m_spriteRenderer: {fileID: 7339889549134134692}
+  m_power: 90
   m_commandTarget: {fileID: 6711401477160821585}
   m_evilSprite: {fileID: 3157493464403361426, guid: 4f1cc86d5f3fdf74ea4d8469cf95de42, type: 3}
   m_brokenSprite: {fileID: -5282769554121780596, guid: 4f1cc86d5f3fdf74ea4d8469cf95de42, type: 3}
