@@ -24,7 +24,7 @@ public class BreakableObject : MonoBehaviour {
 		m_orgScale = spriteRenderer.transform.localScale;
 	}
 
-	public void TakeDamage(int amount) {
+	public virtual void TakeDamage(int amount) {
 		m_currentHealth -= amount;
 		m_healthBar.HealthChanged(m_currentHealth / (float)m_maxHealth);
 
@@ -36,12 +36,12 @@ public class BreakableObject : MonoBehaviour {
 		}
 	}
 
-	public void DestroyObject() {
+	protected virtual void DestroyObject() {
 		gameObject.SetActive(false);
 		m_isDestroyed = true;
 	}
 
-	private void HitEffect() {
+	protected virtual void HitEffect() {
 		LMotion.Create(0.0f, 1.0f, 0.02f).WithOnComplete
 			(() => LMotion.Create(1.0f, 0.0f, 0.01f).Bind(x => {
 				m_material.SetFloat("_FlashFactor", x);

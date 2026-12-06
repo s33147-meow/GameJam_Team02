@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using SaintsField.Playa;
 using UnityEngine;
+using UnityEngine.Events;
 
 public class ComboManager : MonoBehaviour
 {
@@ -24,7 +25,9 @@ public class ComboManager : MonoBehaviour
 	[ShowInInspector] private int comboSize => m_currentCombo.Count;
 	[SerializeField] private List<Command> m_allCommands;
 
-	void Start() {
+	public UnityEvent<Command> eventOnCommand;
+
+	private void Start() {
 		m_beatManager = Game.BeatManager;
 		m_beatManager.eventOnBeat.AddListener(ReactToBeat);
 		m_currentCombo = new List<InputDirection>();
@@ -40,11 +43,11 @@ public class ComboManager : MonoBehaviour
 	private void OnCommandPressed(InputDirection direction) {
 		m_missedBeats = 0;
 		if (m_beatManager.IsOnTime() && m_lastPlayedBeat != m_beatManager.CurrentBeat) {
-			//Debug.Log(m_currentBeat+": "+direction);
 			m_currentCombo.Add(direction);
 			if (m_currentCombo.Count == 4) {
 				EvaluateCombo();
 			}
+
 		} else {
 			DropCombo();
 		}
@@ -54,33 +57,27 @@ public class ComboManager : MonoBehaviour
 	private void EvaluateCombo() {
 		Command m_currCommand = null;
 
-		foreach (Command command in m_allCommands) {
-			if (command.evaluateCommand(m_currentCombo)) {
+		foreach (var command in m_allCommands) {
+			if (command.EvaluateCommand(m_currentCombo)) {
 				m_currCommand = command;
 			}
 		}
 		m_currentCombo.Clear();
+
 		if (m_currCommand == null) {
 			Debug.Log("No such command");
 			return;
 		}
 
-		switch (m_currCommand.resultCommand) {
-			case Command.CommandName.Attack:
-				Debug.Log("Meowttack");
-				break;
-			case Command.CommandName.Gather:
-				Debug.Log("meowther");
-				break;
-		}
+		eventOnCommand.Invoke(m_currCommand);
+		Debug.Log($"Combo Command {m_currCommand.name}");
 	}
 
 	private void DropCombo() {
 		m_missedBeats = 0;
 		m_currentCombo.Clear();
 
-		Debug.Log("dropped");
-		//TODO:Combo Dropped Event?
+		Debug.Log("Combo Dropped");
 	}
 
 	private void ReactToBeat() {
