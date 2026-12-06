@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using SaintsField.Playa;
 using UnityEngine;
 using UnityEngine.Events;
@@ -12,6 +13,7 @@ public class ComboManager : MonoBehaviour
 		Right,
 		Up,
 		Down,
+		Pause,
 	}
 	private BeatManager m_beatManager;
 
@@ -22,7 +24,7 @@ public class ComboManager : MonoBehaviour
 
 	private List<InputDirection> m_currentCombo;
 	public List<InputDirection> CurrentComboList => m_currentCombo;
-	[ShowInInspector] private int comboSize => m_currentCombo.Count;
+	[ShowInInspector] public int ComboSize => m_currentCombo.Count;
 	[SerializeField] private List<Command> m_allCommands;
 
 	public UnityEvent<Command> eventOnCommand;
@@ -44,7 +46,8 @@ public class ComboManager : MonoBehaviour
 		m_missedBeats = 0;
 		if (m_beatManager.IsOnTime() && m_lastPlayedBeat != m_beatManager.CurrentBeat) {
 			m_currentCombo.Add(direction);
-			if (m_currentCombo.Count == 4) {
+			//Debug.Log(direction);
+			if (m_currentCombo.Count == 5) {
 				EvaluateCombo();
 			}
 
@@ -86,6 +89,10 @@ public class ComboManager : MonoBehaviour
 		}
 
 		if (m_currentCombo.Count != 0) {
+			if (m_allCommands.Any(cm => cm.RequiredCombo[ComboSize] == InputDirection.Pause)) {
+				OnCommandPressed(InputDirection.Pause);
+				return;
+			}
 			++m_missedBeats;
 			if (m_missedBeats >= m_beatMissMargin) {
 				DropCombo();

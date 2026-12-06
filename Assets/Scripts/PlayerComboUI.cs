@@ -18,7 +18,7 @@ public class PlayerComboUI : MonoBehaviour {
 
 	[SerializeField] private GameObject m_popUpHolder;
 	[ShowInInspector]private int holderChildCount => m_popUpHolder.transform.childCount;
-	[ShowInInspector]private int comboCount => m_currentCombo.Count;
+	[ShowInInspector]private int comboCount => Game.ComboManager.ComboSize;
 
 	private void Update() {
 		if (comboCount != holderChildCount) {
