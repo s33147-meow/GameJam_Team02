@@ -804,7 +804,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 967ae85f6fd5f9a4e87316c36e427849, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CommandTarget
-  requiredCombo: 02000000040000000300000003000000
+  requiredCombo: 02000000020000000300000003000000
   m_comboBar: {fileID: 8799436440819820532}
   OnCommandTriggered:
     m_PersistentCalls:
