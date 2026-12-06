@@ -116,7 +116,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BreakableHealthBar
   healthBar: {fileID: 659145865391987169}
-  timeOffset: 0.5
+  timeOffset: 0.6
   healthBackgroundBar: {fileID: 4787828423745999886}
 --- !u!1 &3314288427211172006
 GameObject:
@@ -318,6 +318,7 @@ MonoBehaviour:
   maxHealth: 200
   m_currentHealth: 0
   healthBar: {fileID: 8303626669158419695}
+  spriteRenderer: {fileID: 7188888989536320648}
 --- !u!1 &6771960939685607822
 GameObject:
   m_ObjectHideFlags: 0
@@ -383,7 +384,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10911, guid: 0000000000000000f000000000000000, type: 0}
+  m_Sprite: {fileID: 7482667652216324306, guid: 58b7eed3bfea1294fa1e889db2fba7ce, type: 3}
   m_Type: 3
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -451,7 +452,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: df8fbe79c3b3b1843b89b5e96d0b9d8c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
