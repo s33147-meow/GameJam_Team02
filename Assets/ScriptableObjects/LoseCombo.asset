@@ -17,7 +17,7 @@ MonoBehaviour:
   clip: {fileID: 8300000, guid: a6e2a38334501084f8c0dc79759e5dfa, type: 3}
   pitchRange: {x: 1, y: 1}
   volumeRange: {x: 1, y: 1}
-  spatialBlend: 1
+  spatialBlend: 0
   minDistance: 20
   maxDistance: 20
   rolloff: 0

@@ -25,7 +25,8 @@ public class BeatBar : MonoBehaviour {
 	}
 
 	private void Update() {
-		m_img.sprite = m_sprites[Mathf.FloorToInt((float)(Game.BeatManager.CurrentBeatProgress) * m_sprites.Length)];
+		int d = Mathf.FloorToInt((float)(Game.BeatManager.CurrentBeatProgress) * m_sprites.Length);
+		m_img.sprite = m_sprites[Math.Clamp(d, 0, m_sprites.Length)];
 		m_img.transform.localPosition = new Vector3(Mathf.Lerp(m_minFill, m_maxFill, m_fill), m_orgPos.y, m_orgPos.z);
 	}
 

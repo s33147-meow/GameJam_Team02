@@ -9,12 +9,16 @@ public class UnitController : MonoBehaviour {
 		Attacking
 	}
 
+	private bool m_enableDrain = false;
+
 	[SerializeField] private GridController m_gridController;
 	[SerializeField] private List<Person> m_peopleUnderControl = new List<Person>();
 	[SerializeField, ReadOnly] private HordeState m_state;
 	[SerializeField] private float m_rebuildInterval;
 	private float m_untilNextRebuild;
 	public GridDebug s;
+
+	[SerializeField] private GameObject m_endScreen;
 
 	[SerializeField, ReadOnly] private BreakableObject m_attacked;
 
@@ -28,6 +32,8 @@ public class UnitController : MonoBehaviour {
 	[SerializeField] private float m_powerDrain = 1;
 
 	[SerializeField] private float m_power;
+	[SerializeField] private float m_minPersonPower = 100;
+	[SerializeField] private float m_powerPerUnit = 0.3f;
 	[SerializeField] private float m_maxPower;
 	public float Power => m_power;
 
@@ -61,7 +67,8 @@ public class UnitController : MonoBehaviour {
 	private void FixedUpdate() {
 		DoUnitMovement();
 
-		m_power -= Time.fixedDeltaTime * m_powerDrain;
+		if(m_enableDrain)
+			m_power -= Time.fixedDeltaTime * m_powerDrain;
 
 		switch(m_state) {
 			case HordeState.Following: {
@@ -71,11 +78,13 @@ public class UnitController : MonoBehaviour {
 					SetFollow(Game.Player.transform.position);
 					m_untilNextRebuild = m_rebuildInterval;
 				}
+				Game.MusicManager.m_musicFactor = Mathf.Lerp(Game.MusicManager.m_musicFactor, 0f, Time.deltaTime);
 			} break;
 
 			case HordeState.Attacking: {
+				Game.MusicManager.m_musicFactor = Mathf.Lerp(Game.MusicManager.m_musicFactor, 1f, Time.deltaTime);
 				if(m_attacked != null && !m_attacked.IsDestroyed) {
-					if(Vector2.Distance(m_averagePosition, m_attacked.transform.position) < m_attacked.MaxAttackRange) {
+					if(Vector2.Distance(m_averagePosition, m_attacked.transform.position) < m_attacked.MaxAttackRange * 3f) {
 						m_attackTime -= Time.fixedDeltaTime;
 
 						if(Game.BeatManager.CurrentBeat != m_lastBeat) {
@@ -93,10 +102,16 @@ public class UnitController : MonoBehaviour {
 			} break;
 		}
 
+		if(m_power < m_minPersonPower) {
+			m_timeSinceLastAttack += Time.fixedDeltaTime;
+		}
 
 		if(m_power <= 0) {
-			m_timeSinceLastAttack += Time.fixedDeltaTime;
 			m_power = 0;
+
+			if(m_peopleUnderControl.Count == 0) {
+				m_endScreen.SetActive(true);
+			}
 		} else {
 			m_timeSinceLastAttack = 0;
 		}
@@ -110,7 +125,7 @@ public class UnitController : MonoBehaviour {
 	}
 
 	public void FuelPower(float power) {
-		float val = power * m_peopleUnderControl.Count;
+		float val = power * m_peopleUnderControl.Count * m_powerPerUnit;
 		m_power += val;
 		m_power = Mathf.Clamp(m_power, 0, m_maxPower);
 		Game.PlayerHUD.BeatBar.SetFill(m_power / m_maxPower);
@@ -123,6 +138,7 @@ public class UnitController : MonoBehaviour {
 			HordeState.Following => Person.PersonState.Following,
 			_ => Person.PersonState.Calm
 		});
+		m_enableDrain = true;
 
 		m_peopleUnderControl.Add(person);
 	}
