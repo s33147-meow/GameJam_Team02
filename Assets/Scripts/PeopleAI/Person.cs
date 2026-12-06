@@ -22,6 +22,8 @@ public class Person : MonoBehaviour {
 	private PersonState m_state;
 	public PersonState State => m_state;
 
+	[SerializeField] private Animator m_personAnimator;
+
 	private float m_lostInterestTimeLeft;
 
     public void Move(Vector3 direction) {
@@ -31,7 +33,7 @@ public class Person : MonoBehaviour {
 
     public void SwitchState(PersonState state) {
 		if(m_state == state) return;
-
+		m_personAnimator.SetBool("isAttacking", false);
 	    switch (state) {
 		    case PersonState.Calm: {
 				if(m_state is PersonState.Calm or PersonState.LostInterest) SetRandomColor(m_colorDefault);
@@ -39,10 +41,12 @@ public class Person : MonoBehaviour {
 
 		    case PersonState.Following: {
 				if(m_state is PersonState.Attacking or PersonState.Following) SetRandomColor(m_colorHorde);
+
 			} break;
 
 		    case PersonState.Attacking: {
 				if(m_state is PersonState.Attacking or PersonState.Following) SetRandomColor(m_colorHorde);
+				m_personAnimator.SetBool("isAttacking", true);
 			} break;
 
 			case PersonState.LostInterest: {
@@ -53,6 +57,12 @@ public class Person : MonoBehaviour {
     }
 
 	private void Update() {
+		m_personAnimator.SetBool("isWalking", m_rb.linearVelocity.magnitude >= m_moveSpeed);
+		if (m_rb.linearVelocityX >= 0) {
+			m_spriteRenderer.flipX = true;
+		} else {
+			m_spriteRenderer.flipX = false;
+		}
 		switch(m_state) {
 			case PersonState.LostInterest: {
 				m_lostInterestTimeLeft -= Time.deltaTime;
