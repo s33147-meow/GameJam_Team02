@@ -20,7 +20,7 @@ public class PlayerAnimator : MonoBehaviour
 
     private void Update() {
 	    m_playerAnimator.SetBool("isWalking", m_isWalking);
-	   // m_spriteRenderer.localScale = new Vector3(player.PlayerRigidbody.velocity.x, player.PlayerRigidbody.velocity.y, 1);
+	    m_spriteRenderer.transform.localScale = new Vector3(1 * Mathf.Sign(player.PlayerRigidbody.linearVelocity.x), 1, 1);
     }
 
 
