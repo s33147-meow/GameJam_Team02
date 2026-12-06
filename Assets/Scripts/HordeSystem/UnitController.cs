@@ -67,6 +67,8 @@ public class UnitController : MonoBehaviour {
 						m_lastBeat = Game.BeatManager.CurrentBeat;
 						m_attackTime = 1f / (m_damageBaseRate * m_damageRatePerPerson.Evaluate(m_peopleUnderControl.Count));
 					}
+
+					m_timeSinceLastAttack = 0;
 				} else {
 					CancelAttack();
 				}
