@@ -2866,6 +2866,14 @@ PrefabInstance:
       propertyPath: loseBeat
       value: 
       objectReference: {fileID: 11400000, guid: bee6d781a1192544598ca0c89edea6fe, type: 2}
+    - target: {fileID: 1340115784064404075, guid: 9279cbaaa7c04db4ba39eaa4b6d02046, type: 3}
+      propertyPath: m_beatMissMargin
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 1340115784064404075, guid: 9279cbaaa7c04db4ba39eaa4b6d02046, type: 3}
+      propertyPath: m_forgivinessFactor
+      value: 0.5
+      objectReference: {fileID: 0}
     - target: {fileID: 2473357427022717733, guid: 9279cbaaa7c04db4ba39eaa4b6d02046, type: 3}
       propertyPath: m_Enabled
       value: 0
