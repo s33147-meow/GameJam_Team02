@@ -223,6 +223,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAnimator
   m_playerAnimator: {fileID: 3583840254500388124}
   player: {fileID: 4249376733523834375}
+  m_spriteRenderer: {fileID: 7529394230480950349}
 --- !u!1 &5746438187736358095
 GameObject:
   m_ObjectHideFlags: 0
