@@ -14,9 +14,8 @@ public class ComboManager : MonoBehaviour
 		Up,
 		Down,
 		Pause,
-
-
 	}
+
 	private BeatManager m_beatManager;
 
 	[SerializeField] private int m_beatMissMargin;
@@ -38,17 +37,16 @@ public class ComboManager : MonoBehaviour
 	[ShowInInspector] public int ComboSize => m_currentCombo.Count;
 	[SerializeField] private List<Command> m_allCommands = new List<Command>();
 
+	private double m_lastBeatPress;
+
 	public UnityEvent<Command> eventOnCommand;
 
 
-	public void AddCommand(Command command)
-	{
+	public void AddCommand(Command command) {
 		m_allCommands.Add(command);
-
 	}
 
-	public void RemoveCommand(Command command)
-	{
+	public void RemoveCommand(Command command) {
 		m_allCommands.Remove(command);
 	}
 
@@ -69,7 +67,8 @@ public class ComboManager : MonoBehaviour
 
 	private void OnCommandPressed(InputDirection direction) {
 		m_missedBeats = 0;
-		if (m_beatManager.IsOnTime() && m_lastPlayedBeat != m_beatManager.CurrentBeat) {
+
+		if (m_beatManager.IsOnTime() && (m_beatManager.Time - m_lastBeatPress) > m_beatManager.SecondsPerBeat * 0.7f) {
 			m_currentCombo.Add(direction);
 			//UI
 			Game.PlayerHUD.ComboDisplay.InsertInput(direction);
@@ -78,10 +77,10 @@ public class ComboManager : MonoBehaviour
 				EvaluateCombo();
 			}
 
+			m_lastBeatPress = m_beatManager.Time;
 		} else {
 			DropCombo();
 		}
-		m_lastPlayedBeat = m_beatManager.CurrentBeat;
 	}
 
 	private void EvaluateCombo() {
