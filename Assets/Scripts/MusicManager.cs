@@ -13,7 +13,7 @@ public class MusicManager : MonoBehaviour
 	[SerializeField] private AudioSource m_secondLayer;
 
 	//do zamianki na horde albo cos
-	[SerializeField] private float m_musicFactor = 0f;
+	public float m_musicFactor = 0f;
 
 	private bool m_isMuted = false;
 
@@ -47,7 +47,7 @@ public class MusicManager : MonoBehaviour
 
 		m_currentSecondLayerVolume = m_baseSecondLayerVolume;
 	}
-	
+
 	public void SetMusic(float volume) {
 		m_currentSecondLayerVolume = volume;
 		m_secondLayer.volume = volume;

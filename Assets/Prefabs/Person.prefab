@@ -437,7 +437,7 @@ MonoBehaviour:
   m_moveSpeedRandom: 1
   m_turningSpeed: 5
   m_lostInterestTime: 2
-  m_convincePower: 100
+  m_convincePower: 200
   m_calloutsGainInterest:
   - 'hell yeah! '
   - lets go!

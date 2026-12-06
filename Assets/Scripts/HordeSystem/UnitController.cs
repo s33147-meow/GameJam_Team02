@@ -9,12 +9,16 @@ public class UnitController : MonoBehaviour {
 		Attacking
 	}
 
+	private bool m_enableDrain = false;
+
 	[SerializeField] private GridController m_gridController;
 	[SerializeField] private List<Person> m_peopleUnderControl = new List<Person>();
 	[SerializeField, ReadOnly] private HordeState m_state;
 	[SerializeField] private float m_rebuildInterval;
 	private float m_untilNextRebuild;
 	public GridDebug s;
+
+	[SerializeField] private GameObject m_endScreen;
 
 	[SerializeField, ReadOnly] private BreakableObject m_attacked;
 
@@ -61,7 +65,8 @@ public class UnitController : MonoBehaviour {
 	private void FixedUpdate() {
 		DoUnitMovement();
 
-		m_power -= Time.fixedDeltaTime * m_powerDrain;
+		if(m_enableDrain)
+			m_power -= Time.fixedDeltaTime * m_powerDrain;
 
 		switch(m_state) {
 			case HordeState.Following: {
@@ -71,9 +76,11 @@ public class UnitController : MonoBehaviour {
 					SetFollow(Game.Player.transform.position);
 					m_untilNextRebuild = m_rebuildInterval;
 				}
+				Game.MusicManager.m_musicFactor = Mathf.Lerp(Game.MusicManager.m_musicFactor, 0f, Time.deltaTime);
 			} break;
 
 			case HordeState.Attacking: {
+				Game.MusicManager.m_musicFactor = Mathf.Lerp(Game.MusicManager.m_musicFactor, 1f, Time.deltaTime);
 				if(m_attacked != null && !m_attacked.IsDestroyed) {
 					if(Vector2.Distance(m_averagePosition, m_attacked.transform.position) < m_attacked.MaxAttackRange) {
 						m_attackTime -= Time.fixedDeltaTime;
@@ -97,6 +104,10 @@ public class UnitController : MonoBehaviour {
 		if(m_power <= 0) {
 			m_timeSinceLastAttack += Time.fixedDeltaTime;
 			m_power = 0;
+
+			if(m_peopleUnderControl.Count == 0) {
+				m_endScreen.SetActive(true);
+			}
 		} else {
 			m_timeSinceLastAttack = 0;
 		}
@@ -123,6 +134,7 @@ public class UnitController : MonoBehaviour {
 			HordeState.Following => Person.PersonState.Following,
 			_ => Person.PersonState.Calm
 		});
+		m_enableDrain = true;
 
 		m_peopleUnderControl.Add(person);
 	}
