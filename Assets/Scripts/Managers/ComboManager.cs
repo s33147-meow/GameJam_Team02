@@ -71,7 +71,7 @@ public class ComboManager : MonoBehaviour
 		m_missedBeats = 0;
 		if (m_beatManager.IsOnTime() && m_lastPlayedBeat != m_beatManager.CurrentBeat) {
 			m_currentCombo.Add(direction);
-			//Debug.Log(direction);
+
 			if (m_currentCombo.Count == 4) {
 				EvaluateCombo();
 			}

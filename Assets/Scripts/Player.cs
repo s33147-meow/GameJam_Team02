@@ -22,40 +22,10 @@ public class Player : MonoBehaviour {
 
 	private void Update() {
 
-
-
-
-
-
-
 	}
 
 	public void DoAttack(BreakableObject breakableObject) {
-
-			Game.UnitController.BeginAttack(breakableObject);
-
-	}
-
-	private BreakableObject GetClosestObject() {
-		BreakableObject closestObj = null;
-		float minDist = float.MaxValue;
-
-		List<Collider2D> colliding = new List<Collider2D>();
-		m_playerRangeCollider.GetContacts(new ContactFilter2D().NoFilter(), colliding);
-		foreach (var obj in colliding.Select(obj => obj.gameObject.GetComponent<BreakableObject>()).Where(obj => obj != null)) {
-			float currDust = Vector2.Distance(PlayerRigidbody.position, obj.transform.position);
-
-			if (closestObj == null) {
-				closestObj = obj;
-				minDist = currDust;
-			} else {
-				if (currDust < minDist) {
-					closestObj = obj;
-					minDist = currDust;
-				}
-			}
-		}
-		return closestObj;
+		Game.UnitController.BeginAttack(breakableObject);
 	}
 
 	private void FixedUpdate() {
@@ -68,9 +38,7 @@ public class Player : MonoBehaviour {
 
 	public void OnTriggerEnter2D(Collider2D collision) {
 		if (collision.gameObject.TryGetComponent<CommandTarget>(out CommandTarget target)) {
-			Debug.Log(target.command);
-			Game.ComboManager.AddCommand
-				(target.command);
+			Game.ComboManager.AddCommand(target.command);
 			target.ShowIconBar();
 		}
 	}

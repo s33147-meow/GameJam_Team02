@@ -47,11 +47,16 @@ public class BeatManager : MonoBehaviour {
 		GameStart();
 
 #if UNITY_EDITOR
-		Game.PlayerInput.eventCommandDown.AddListener(() => {
-			Game.TextIndicator.Indicate(m_beatVisualizer.transform.position + Vector3.up, GetTimeJudgement().ToString(), 0.3f);
-			if (IsOnTime()) eventOnTime.Invoke();
-		});
+		Game.PlayerInput.eventCommandDown.AddListener(TestClk);
+		Game.PlayerInput.eventCommandUp.AddListener(TestClk);
+		Game.PlayerInput.eventCommandLeft.AddListener(TestClk);
+		Game.PlayerInput.eventCommandRight.AddListener(TestClk);
 #endif
+	}
+
+	private void TestClk() {
+		Game.TextIndicator.Indicate(m_beatVisualizer.transform.position + Vector3.up, GetTimeJudgement().ToString(), 0.3f);
+		if (IsOnTime()) eventOnTime.Invoke();
 	}
 
 
