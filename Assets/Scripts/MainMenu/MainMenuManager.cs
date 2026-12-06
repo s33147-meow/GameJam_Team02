@@ -1,4 +1,5 @@
 using LitMotion;
+using Sound;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -7,6 +8,8 @@ using UnityEngine.UI;
 public class MainMenuManager : MonoBehaviour {
 	[SerializeField] private SceneAsset gameScene;
 
+
+	[SerializeField] private ClipSex m_audioClip;
 
 	[Header("Buttons")]
 	[SerializeField] private Button startButton;
@@ -27,7 +30,10 @@ public class MainMenuManager : MonoBehaviour {
 
 	void LoadGameScene()
 	{
-		SceneManager.LoadScene(gameScene.name);
+
+		m_audioClip.Play(transform.position);
+
+		//SceneManager.LoadScene(gameScene.name);
 	}
 
 
