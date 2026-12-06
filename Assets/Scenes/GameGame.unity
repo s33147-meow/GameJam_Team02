@@ -551648,6 +551648,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: MainCamera
       objectReference: {fileID: 0}
+    - target: {fileID: 6732116159182851418, guid: 337a2fc4e6c84df4faef674e61f95614, type: 3}
+      propertyPath: m_RenderPostProcessing
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7599176788423267366, guid: 337a2fc4e6c84df4faef674e61f95614, type: 3}
       propertyPath: Target.TrackingTarget
       value: 

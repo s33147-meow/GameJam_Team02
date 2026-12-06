@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fed1c8dd966876a43811d6c1618e17c0, type: 3}
   m_Name: LoseCombo
   m_EditorClassIdentifier: Assembly-CSharp::Sound.ClipSex
-  group: {fileID: 0}
+  group: {fileID: 24300002, guid: e40b56e154f067148b4ea2294df350c1, type: 2}
   soundPriority: 0
-  clip: {fileID: 0}
+  clip: {fileID: 8300000, guid: a6e2a38334501084f8c0dc79759e5dfa, type: 3}
   pitchRange: {x: 1, y: 1}
   volumeRange: {x: 1, y: 1}
   spatialBlend: 1
