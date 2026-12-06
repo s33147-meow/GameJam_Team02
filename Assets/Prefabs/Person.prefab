@@ -434,8 +434,23 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 128
   m_moveSpeed: 5
+  m_moveSpeedRandom: 0.4
   m_turningSpeed: 5
   m_lostInterestTime: 2
+  m_calloutsGainInterest:
+  - 'hell yeah! '
+  - lets go!
+  - they won't get away!
+  - just like my parents did!
+  - we'll show them!
+  - bring it on!
+  m_calloutsLooseInterest:
+  - back to pretending...
+  - yeah tbf idc
+  - nah sorry
+  - i like bread.
+  - omg is that a nickle
+  - meow meow meow
   m_commandTarget: {fileID: -6879502102832708627}
   m_personAnimator: {fileID: 8418660182113154899}
 --- !u!114 &-6879502102832708627

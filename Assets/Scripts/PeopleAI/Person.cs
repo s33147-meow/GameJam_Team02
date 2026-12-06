@@ -16,8 +16,11 @@ public class Person : MonoBehaviour {
     [SerializeField] private SpriteRenderer m_spriteRenderer;
 	[SerializeField] private LayerMask m_enemyLayer;
 	[SerializeField] private float m_moveSpeed = 4f;
+	[SerializeField] private float m_moveSpeedRandom = 0.4f;
 	[SerializeField] private float m_turningSpeed = 5f;
 	[SerializeField] private float m_lostInterestTime = 2f;
+
+	[SerializeField] private string[] m_calloutsGainInterest, m_calloutsLooseInterest;
 
 	[SerializeField] private CommandTarget m_commandTarget;
 
@@ -28,6 +31,10 @@ public class Person : MonoBehaviour {
 	[SerializeField] private Animator m_personAnimator;
 
 	private float m_lostInterestTimeLeft;
+
+	private void Start() {
+		m_moveSpeed = m_moveSpeed + m_moveSpeedRandom * Random.Range(-1f, 1f);
+	}
 
     public void Move(Vector3 direction) {
 		if(m_state == PersonState.LostInterest) direction = -direction;
@@ -47,6 +54,8 @@ public class Person : MonoBehaviour {
 				if(m_state is PersonState.Attacking or PersonState.Following) SetRandomColor(m_colorHorde);
 				m_commandTarget.enabled = false;
 
+				if(Random.Range(0,1f) > 0.5f)
+				Game.TextIndicator.Indicate(transform.position, m_calloutsGainInterest[Random.Range(0, m_calloutsGainInterest.Length)], 2f);
 			} break;
 
 		    case PersonState.Attacking: {
@@ -56,6 +65,9 @@ public class Person : MonoBehaviour {
 
 			case PersonState.LostInterest: {
 				if(m_state is PersonState.Calm or PersonState.LostInterest) SetRandomColor(m_colorDefault);
+
+				if(Random.Range(0,1f) > 0.5f)
+				Game.TextIndicator.Indicate(transform.position, m_calloutsLooseInterest[Random.Range(0, m_calloutsLooseInterest.Length)], 2f);
 			} break;
 	    }
 	    m_state = state;
@@ -83,8 +95,8 @@ public class Person : MonoBehaviour {
 	private void SetRandomColor(Gradient g) {
 		m_spriteRenderer.color = g.Evaluate(Random.Range(0f, 1f));
 	}
-	public void Recrute(Player player) {
 
+	public void Recrute(Player player) {
 		player.RecruteAll();
 	}
 

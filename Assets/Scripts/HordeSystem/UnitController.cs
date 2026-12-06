@@ -87,7 +87,6 @@ public class UnitController : MonoBehaviour {
 						}
 					}
 
-					m_timeSinceLastAttack = 0;
 				} else {
 					CancelAttack();
 				}
@@ -95,11 +94,13 @@ public class UnitController : MonoBehaviour {
 		}
 
 
-		if(m_peopleUnderControl.Count > 0) {
+		if(m_power <= 0) {
 			m_timeSinceLastAttack += Time.fixedDeltaTime;
+		} else {
+			m_timeSinceLastAttack = 0;
 		}
 
-		if(m_timeSinceLastAttack >= m_loseInterestTime) {
+		if(m_timeSinceLastAttack >= m_loseInterestTime && m_power <= 0) {
 			RemoveFromHorde(m_peopleUnderControl[Random.Range(0, m_peopleUnderControl.Count)]);
 			m_timeSinceLastAttack = 0;
 		}
