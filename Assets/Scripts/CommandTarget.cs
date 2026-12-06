@@ -6,22 +6,26 @@ public class CommandTarget: MonoBehaviour {
     public List<ComboManager.InputDirection> requiredCombo;
 	public Command command;
 
-    [SerializeField] private ComboBar comboBar;
+    [SerializeField] private ComboBar m_comboBar;
 
     public UnityEvent<Player> OnCommandTriggered = new UnityEvent<Player>();
 
     public void Awake() {
 	    command = new Command(requiredCombo, this);
-	    comboBar.FillIcons(requiredCombo);
-	    comboBar.gameObject.SetActive(false);
+	    m_comboBar.FillIcons(requiredCombo);
+	    m_comboBar.gameObject.SetActive(false);
     }
 
+	private void OnDisable() {
+		m_comboBar.gameObject.SetActive(false);
+	}
+
     public void ShowIconBar() {
-	    comboBar.gameObject.SetActive(true);
+	    m_comboBar.gameObject.SetActive(true);
     }
 
     public void HideIconBar() {
-	    comboBar.gameObject.SetActive(false);
+	    m_comboBar.gameObject.SetActive(false);
     }
 
     public void TriggerCommand(Player player) {

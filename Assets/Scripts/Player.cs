@@ -37,14 +37,14 @@ public class Player : MonoBehaviour {
 
 
 	public void OnTriggerEnter2D(Collider2D collision) {
-		if (collision.gameObject.TryGetComponent<CommandTarget>(out CommandTarget target)) {
+		if (collision.gameObject.TryGetComponent<CommandTarget>(out CommandTarget target) && target.enabled) {
 			Game.ComboManager.AddCommand(target.command);
 			target.ShowIconBar();
 		}
 	}
 
 	public void OnTriggerExit2D(Collider2D collision) {
-		if (collision.gameObject.TryGetComponent<CommandTarget>(out CommandTarget target)) {
+		if (collision.gameObject.TryGetComponent<CommandTarget>(out CommandTarget target) && target.enabled) {
 			Game.ComboManager.RemoveCommand(target.command);
 			target.HideIconBar();
 		}

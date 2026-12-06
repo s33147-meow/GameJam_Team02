@@ -25,6 +25,8 @@ public class UnitController : MonoBehaviour {
 	[SerializeField] private float m_damageBaseRate;
 	[SerializeField] private AnimationCurve m_damageRatePerPerson;
 
+	private Vector2 m_averagePosition;
+
 	[SerializeField] private float m_loseInterestTime = 1;
 	private float m_timeSinceLastAttack;
 
@@ -36,11 +38,18 @@ public class UnitController : MonoBehaviour {
 			return;
 		}
 
+		m_averagePosition = Vector2.zero;
+
 		foreach (var person in m_peopleUnderControl) {
 			var cellBelow = m_gridController.CurrentFlowField.GetCellAtPositionFromWorldPosition(person.transform.position);
 			var moveDirection = new Vector3(cellBelow.bestDirection.Vector.x,  cellBelow.bestDirection.Vector.y);
 			person.Move(moveDirection);
+
+			m_averagePosition += (Vector2)person.transform.position;
 		}
+
+		m_averagePosition /= m_peopleUnderControl.Count;
+
 	}
 
 	private void FixedUpdate() {
@@ -58,14 +67,16 @@ public class UnitController : MonoBehaviour {
 
 			case HordeState.Attacking: {
 				if(m_attacked != null && !m_attacked.IsDestroyed) {
-					m_attackTime -= Time.fixedDeltaTime;
+					if(Vector2.Distance(m_averagePosition, m_attacked.transform.position) < m_attacked.MaxAttackRange) {
+						m_attackTime -= Time.fixedDeltaTime;
 
-					if(Game.BeatManager.CurrentBeat != m_lastBeat) {
-						m_attacked.TakeDamage(
-							m_damageBase + m_peopleUnderControl.Count * m_damagePerPerson
-						);
-						m_lastBeat = Game.BeatManager.CurrentBeat;
-						m_attackTime = 1f / (m_damageBaseRate * m_damageRatePerPerson.Evaluate(m_peopleUnderControl.Count));
+						if(Game.BeatManager.CurrentBeat != m_lastBeat) {
+							m_attacked.TakeDamage(
+								m_damageBase + m_peopleUnderControl.Count * m_damagePerPerson
+							);
+							m_lastBeat = Game.BeatManager.CurrentBeat;
+							m_attackTime = 1f / (m_damageBaseRate * m_damageRatePerPerson.Evaluate(m_peopleUnderControl.Count));
+						}
 					}
 
 					m_timeSinceLastAttack = 0;

@@ -6,9 +6,16 @@ public class BreakableObject : MonoBehaviour {
     [SerializeField] private BreakableHealthBar m_healthBar;
 
 	[SerializeField] private int m_maxHealth = 200;
+	[SerializeField] private float m_maxAttackRange = 2f;
 	[SerializeField] private int m_currentHealth;
 	[SerializeField] private bool m_isDestroyed = false;
-	[SerializeField] private SpriteRenderer spriteRenderer;
+	[SerializeField] private SpriteRenderer m_spriteRenderer;
+
+	[SerializeField] private CommandTarget m_commandTarget;
+
+	[SerializeField] private Sprite m_evilSprite, m_brokenSprite;
+
+	public float MaxAttackRange => m_maxAttackRange;
 
 	private Material m_material;
 	private Vector3 m_orgScale;
@@ -18,8 +25,11 @@ public class BreakableObject : MonoBehaviour {
 
 	private void Start() {
 		m_currentHealth = m_maxHealth;
-		m_material = spriteRenderer.material;
-		m_orgScale = spriteRenderer.transform.localScale;
+		m_material = m_spriteRenderer.material;
+		m_orgScale = m_spriteRenderer.transform.localScale;
+
+		if(m_isDestroyed) m_spriteRenderer.sprite = m_brokenSprite;
+		else m_spriteRenderer.sprite = m_evilSprite;
 	}
 
 	public virtual void TakeDamage(int amount) {
@@ -35,8 +45,10 @@ public class BreakableObject : MonoBehaviour {
 	}
 
 	protected virtual void DestroyObject() {
-		gameObject.SetActive(false);
 		m_isDestroyed = true;
+		m_healthBar.gameObject.SetActive(false);
+		m_spriteRenderer.sprite = m_brokenSprite;
+		m_commandTarget.enabled = false;
 	}
 
 	protected virtual void HitEffect() {
@@ -49,7 +61,7 @@ public class BreakableObject : MonoBehaviour {
 		LMotion.Create(1.0f, 1.1f, 0.06f)
 			.WithLoops(2, LoopType.Yoyo)
 			.Bind(x => {
-				spriteRenderer.transform.localScale = m_orgScale * x;
+				m_spriteRenderer.transform.localScale = m_orgScale * x;
 			});
 	}
 
