@@ -16,6 +16,7 @@ public class TextIndicator : MonoBehaviour {
 		indicator.GetComponent<TMPro.TextMeshPro>().SetText(text);
 		var initialPos = indicator.transform.position;
 		LMotion.Create(0f, 1f, duration)
+			.WithEase(Ease.InExpo)
 			.WithOnComplete(() => Destroy(indicator))
 			.Bind(x => {
 				indicator.transform.position = initialPos + Vector3.up * x;
