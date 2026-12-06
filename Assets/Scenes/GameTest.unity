@@ -145,11 +145,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 5568908518572589640, guid: 2c639ea86cf99b14a8cd80414d9fcd32, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 15.33
+      value: 14.955
       objectReference: {fileID: 0}
     - target: {fileID: 5568908518572589640, guid: 2c639ea86cf99b14a8cd80414d9fcd32, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 6.67
+      value: 8.795
       objectReference: {fileID: 0}
     - target: {fileID: 5568908518572589640, guid: 2c639ea86cf99b14a8cd80414d9fcd32, type: 3}
       propertyPath: m_LocalPosition.z
@@ -876,6 +876,30 @@ PrefabInstance:
       propertyPath: m_Name
       value: Person (6)
       objectReference: {fileID: 0}
+    - target: {fileID: 2669773610251118576, guid: 7e2dd3e5fc1a0b64797c4f0975f065aa, type: 3}
+      propertyPath: m_colorHorde.key0.b
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2669773610251118576, guid: 7e2dd3e5fc1a0b64797c4f0975f065aa, type: 3}
+      propertyPath: m_colorHorde.key0.g
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2669773610251118576, guid: 7e2dd3e5fc1a0b64797c4f0975f065aa, type: 3}
+      propertyPath: m_colorHorde.key0.r
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2669773610251118576, guid: 7e2dd3e5fc1a0b64797c4f0975f065aa, type: 3}
+      propertyPath: m_colorDefault.key0.b
+      value: 0.9150943
+      objectReference: {fileID: 0}
+    - target: {fileID: 2669773610251118576, guid: 7e2dd3e5fc1a0b64797c4f0975f065aa, type: 3}
+      propertyPath: m_colorDefault.key0.g
+      value: 0.9150943
+      objectReference: {fileID: 0}
+    - target: {fileID: 2669773610251118576, guid: 7e2dd3e5fc1a0b64797c4f0975f065aa, type: 3}
+      propertyPath: m_colorDefault.key0.r
+      value: 0.9150943
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -932,6 +956,70 @@ PrefabInstance:
     - target: {fileID: 1634455030637862789, guid: 7e2dd3e5fc1a0b64797c4f0975f065aa, type: 3}
       propertyPath: m_Name
       value: Person
+      objectReference: {fileID: 0}
+    - target: {fileID: 2669773610251118576, guid: 7e2dd3e5fc1a0b64797c4f0975f065aa, type: 3}
+      propertyPath: m_colorHorde.atime1
+      value: 65535
+      objectReference: {fileID: 0}
+    - target: {fileID: 2669773610251118576, guid: 7e2dd3e5fc1a0b64797c4f0975f065aa, type: 3}
+      propertyPath: m_colorHorde.ctime1
+      value: 65535
+      objectReference: {fileID: 0}
+    - target: {fileID: 2669773610251118576, guid: 7e2dd3e5fc1a0b64797c4f0975f065aa, type: 3}
+      propertyPath: m_colorHorde.ctime2
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2669773610251118576, guid: 7e2dd3e5fc1a0b64797c4f0975f065aa, type: 3}
+      propertyPath: m_colorHorde.key0.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2669773610251118576, guid: 7e2dd3e5fc1a0b64797c4f0975f065aa, type: 3}
+      propertyPath: m_colorHorde.key0.g
+      value: 0.8251384
+      objectReference: {fileID: 0}
+    - target: {fileID: 2669773610251118576, guid: 7e2dd3e5fc1a0b64797c4f0975f065aa, type: 3}
+      propertyPath: m_colorHorde.key0.r
+      value: 0.43867922
+      objectReference: {fileID: 0}
+    - target: {fileID: 2669773610251118576, guid: 7e2dd3e5fc1a0b64797c4f0975f065aa, type: 3}
+      propertyPath: m_colorHorde.key1.b
+      value: 0.8867924
+      objectReference: {fileID: 0}
+    - target: {fileID: 2669773610251118576, guid: 7e2dd3e5fc1a0b64797c4f0975f065aa, type: 3}
+      propertyPath: m_colorHorde.key1.g
+      value: 0.7169867
+      objectReference: {fileID: 0}
+    - target: {fileID: 2669773610251118576, guid: 7e2dd3e5fc1a0b64797c4f0975f065aa, type: 3}
+      propertyPath: m_colorHorde.key1.r
+      value: 0.34718758
+      objectReference: {fileID: 0}
+    - target: {fileID: 2669773610251118576, guid: 7e2dd3e5fc1a0b64797c4f0975f065aa, type: 3}
+      propertyPath: m_colorHorde.key2.b
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2669773610251118576, guid: 7e2dd3e5fc1a0b64797c4f0975f065aa, type: 3}
+      propertyPath: m_colorHorde.key2.g
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2669773610251118576, guid: 7e2dd3e5fc1a0b64797c4f0975f065aa, type: 3}
+      propertyPath: m_colorHorde.key2.r
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2669773610251118576, guid: 7e2dd3e5fc1a0b64797c4f0975f065aa, type: 3}
+      propertyPath: m_colorDefault.key0.b
+      value: 0.9339623
+      objectReference: {fileID: 0}
+    - target: {fileID: 2669773610251118576, guid: 7e2dd3e5fc1a0b64797c4f0975f065aa, type: 3}
+      propertyPath: m_colorDefault.key0.g
+      value: 0.9339623
+      objectReference: {fileID: 0}
+    - target: {fileID: 2669773610251118576, guid: 7e2dd3e5fc1a0b64797c4f0975f065aa, type: 3}
+      propertyPath: m_colorDefault.key0.r
+      value: 0.9339623
+      objectReference: {fileID: 0}
+    - target: {fileID: 2669773610251118576, guid: 7e2dd3e5fc1a0b64797c4f0975f065aa, type: 3}
+      propertyPath: m_colorHorde.m_NumColorKeys
+      value: 2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
