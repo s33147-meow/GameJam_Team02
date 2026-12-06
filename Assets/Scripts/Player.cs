@@ -17,17 +17,23 @@ public class Player : MonoBehaviour {
 		m_playerRigidbody.gravityScale = 0;
 		m_playerInput = Game.PlayerInput;
 
-		Game.ComboManager.eventOnCommand.AddListener(command => DoAttack(command));
+
 	}
 
-	/*private void Update() {
+	private void Update() {
 
-	}*/
 
-	private void DoAttack(Command command) {
-		if (command.resultCommand == Command.CommandName.Attack) {
-			Game.UnitController.BeginAttack(GetClosestObject());
-		}
+			
+
+
+
+
+	}
+
+	public void DoAttack(BreakableObject breakableObject) {
+
+			Game.UnitController.BeginAttack(breakableObject);
+
 	}
 
 	private BreakableObject GetClosestObject() {
@@ -57,5 +63,18 @@ public class Player : MonoBehaviour {
 			m_playerInput.MovementVector.x * m_moveSpeed,
 			m_playerInput.MovementVector.y * m_moveSpeed
 		);
+	}
+
+
+	public void OnTriggerEnter2D(Collider2D collision) {
+		if (collision.gameObject.TryGetComponent<CommandTarget>(out CommandTarget target)) {
+			Game.ComboManager.AddCommand(target.Command);
+		}
+	}
+
+	public void OnTriggerExit2D(Collider2D collision) {
+		if (collision.gameObject.TryGetComponent<CommandTarget>(out CommandTarget target)) {
+			Game.ComboManager.RemoveCommand(target.Command);
+		}
 	}
 }

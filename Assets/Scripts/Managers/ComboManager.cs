@@ -14,11 +14,22 @@ public class ComboManager : MonoBehaviour
 		Up,
 		Down,
 		Pause,
+
+
 	}
 	private BeatManager m_beatManager;
 
 	[SerializeField] private int m_beatMissMargin;
 	[SerializeField] private int m_missedBeats;
+
+
+	[Header("Icons")]
+	public Sprite upIcon;
+	public Sprite downIcon;
+	public Sprite leftIcon;
+	public Sprite rightIcon;
+	public Sprite pauseIcon;
+
 
 	private int m_lastPlayedBeat;
 
@@ -28,6 +39,18 @@ public class ComboManager : MonoBehaviour
 	[SerializeField] private List<Command> m_allCommands;
 
 	public UnityEvent<Command> eventOnCommand;
+
+
+	public void AddCommand(Command command)
+	{
+		m_allCommands.Add(command);
+
+	}
+
+	public void RemoveCommand(Command command)
+	{
+		m_allCommands.Remove(command);
+	}
 
 	private void Start() {
 		m_beatManager = Game.BeatManager;
@@ -75,7 +98,7 @@ public class ComboManager : MonoBehaviour
 		}
 
 		eventOnCommand.Invoke(m_currCommand);
-		Debug.Log($"Combo Command {m_currCommand.name}");
+		//Debug.Log($"Combo Command {m_currCommand.name}");
 	}
 
 	private void DropCombo() {
@@ -103,13 +126,6 @@ public class ComboManager : MonoBehaviour
 	}
 
 	private void ExecuteCommand(Command command) {
-		switch (command.resultCommand) {
-			case Command.CommandName.Attack:
-
-				break;
-			case Command.CommandName.Gather:
-
-				break;
-		}
+		command.target.TriggerCommand(Game.Player);
 	}
 }

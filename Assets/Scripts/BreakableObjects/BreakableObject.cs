@@ -52,4 +52,8 @@ public class BreakableObject : MonoBehaviour {
 				spriteRenderer.transform.localScale = m_orgScale * x;
 			});
 	}
+
+	public void Provoke(Player player) {
+		player.DoAttack(this);
+	}
 }
