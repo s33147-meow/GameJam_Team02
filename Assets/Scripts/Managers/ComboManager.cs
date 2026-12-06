@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using SaintsField.Playa;
+using Sound;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -31,6 +32,7 @@ public class ComboManager : MonoBehaviour
 	public Sprite rightIcon;
 	public Sprite pauseIcon;
 
+	public ClipSex loseBeat;
 
 	private int m_lastPlayedBeat;
 
@@ -106,6 +108,8 @@ public class ComboManager : MonoBehaviour
 	}
 
 	private void DropCombo() {
+		loseBeat.Play(transform.position);
+		MusicManager.instance.TimeOutMusic(1f);
 		m_missedBeats = 0;
 		m_currentCombo.Clear();
 		Game.PlayerHUD.ComboDisplay.ResetBar();
