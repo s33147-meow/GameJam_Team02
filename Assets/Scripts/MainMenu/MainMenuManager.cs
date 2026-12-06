@@ -10,6 +10,8 @@ public class MainMenuManager : MonoBehaviour {
 
 
 	[SerializeField] private ClipSex m_audioClip;
+	[SerializeField] private float hoverValue;
+	[SerializeField] private GameObject m_creditsScreen;
 
 	[Header("Buttons")]
 	[SerializeField] private Button startButton;
@@ -19,7 +21,7 @@ public class MainMenuManager : MonoBehaviour {
 	[SerializeField] private Button exitButton;
 
 
-	[SerializeField] private float hoverValue;
+
 
 
 	public void Start() {
@@ -30,6 +32,10 @@ public class MainMenuManager : MonoBehaviour {
 	void LoadGameScene() {
 		m_audioClip.Play(transform.position);
 		//SceneManager.LoadScene(gameScene.name);
+	}
+
+	public void SwapCreditsVisibility() {
+		m_creditsScreen.SetActive(!m_creditsScreen.activeSelf);
 	}
 
 
