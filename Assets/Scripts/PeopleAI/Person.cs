@@ -18,6 +18,9 @@ public class Person : MonoBehaviour {
 	[SerializeField] private float m_moveSpeed = 4f;
 	[SerializeField] private float m_turningSpeed = 5f;
 	[SerializeField] private float m_lostInterestTime = 2f;
+
+	[SerializeField] private CommandTarget m_commandTarget;
+
     public float MoveSpeed => m_moveSpeed;
 	private PersonState m_state;
 	public PersonState State => m_state;
@@ -37,10 +40,12 @@ public class Person : MonoBehaviour {
 	    switch (state) {
 		    case PersonState.Calm: {
 				if(m_state is PersonState.Calm or PersonState.LostInterest) SetRandomColor(m_colorDefault);
-			} break;
+				m_commandTarget.enabled = true;
+		    } break;
 
 		    case PersonState.Following: {
 				if(m_state is PersonState.Attacking or PersonState.Following) SetRandomColor(m_colorHorde);
+				m_commandTarget.enabled = false;
 
 			} break;
 
@@ -77,6 +82,14 @@ public class Person : MonoBehaviour {
 
 	private void SetRandomColor(Gradient g) {
 		m_spriteRenderer.color = g.Evaluate(Random.Range(0f, 1f));
+	}
+	public void Recrute(Player player) {
+
+		player.RecruteAll();
+	}
+
+	public void RecruteMe() {
+		Game.UnitController.AddToHorde(this);
 	}
 
 }
