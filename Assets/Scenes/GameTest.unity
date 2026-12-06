@@ -135,17 +135,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 109893b222f63b44b99f43c1505d521b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
---- !u!114 &151328994 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 2669773610251118576, guid: 7e2dd3e5fc1a0b64797c4f0975f065aa, type: 3}
-  m_PrefabInstance: {fileID: 1311132608}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b3f162a705a6c094fa2de0726d47b3ac, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Person
 --- !u!1001 &173407548
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2113,7 +2102,7 @@ PrefabInstance:
       objectReference: {fileID: 754724369}
     - target: {fileID: 8415070412674112451, guid: 9279cbaaa7c04db4ba39eaa4b6d02046, type: 3}
       propertyPath: m_peopleUnderControl.Array.size
-      value: 5
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8415070412674112451, guid: 9279cbaaa7c04db4ba39eaa4b6d02046, type: 3}
       propertyPath: 'm_peopleUnderControl.Array.data[0]'
@@ -2394,6 +2383,26 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2033037529393511006, guid: 724491de2cf620648bdb3e3df68d16a0, type: 3}
+      propertyPath: m_sprites.Array.size
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 2033037529393511006, guid: 724491de2cf620648bdb3e3df68d16a0, type: 3}
+      propertyPath: 'm_sprites.Array.data[0]'
+      value: 
+      objectReference: {fileID: 1531201404743955885, guid: 94d0f2908aff8c0449cee08305550642, type: 3}
+    - target: {fileID: 2033037529393511006, guid: 724491de2cf620648bdb3e3df68d16a0, type: 3}
+      propertyPath: 'm_sprites.Array.data[1]'
+      value: 
+      objectReference: {fileID: -1938150582216541238, guid: 94d0f2908aff8c0449cee08305550642, type: 3}
+    - target: {fileID: 2033037529393511006, guid: 724491de2cf620648bdb3e3df68d16a0, type: 3}
+      propertyPath: 'm_sprites.Array.data[2]'
+      value: 
+      objectReference: {fileID: -1938150582216541238, guid: 94d0f2908aff8c0449cee08305550642, type: 3}
+    - target: {fileID: 2033037529393511006, guid: 724491de2cf620648bdb3e3df68d16a0, type: 3}
+      propertyPath: 'm_sprites.Array.data[3]'
+      value: 
+      objectReference: {fileID: -2602572844647114536, guid: 94d0f2908aff8c0449cee08305550642, type: 3}
     - target: {fileID: 2599167348564639020, guid: 724491de2cf620648bdb3e3df68d16a0, type: 3}
       propertyPath: m_Name
       value: PlayerHUD

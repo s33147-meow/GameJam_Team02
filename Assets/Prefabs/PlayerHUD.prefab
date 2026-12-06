@@ -197,6 +197,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   m_comboDisplay: {fileID: 0}
+  m_beatBar: {fileID: 2033037529393511006}
 --- !u!1 &3005248131738455557
 GameObject:
   m_ObjectHideFlags: 0
@@ -285,11 +286,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1de4ca00ea93716c19fa9c4e74cd21cd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  m_minFill: -900
   m_maxFill: 0
+  m_fill: 0
   m_sprites:
+  - {fileID: 1531201404743955885, guid: 94d0f2908aff8c0449cee08305550642, type: 3}
+  - {fileID: -1938150582216541238, guid: 94d0f2908aff8c0449cee08305550642, type: 3}
   - {fileID: -1938150582216541238, guid: 94d0f2908aff8c0449cee08305550642, type: 3}
   - {fileID: -2602572844647114536, guid: 94d0f2908aff8c0449cee08305550642, type: 3}
-  - {fileID: 1531201404743955885, guid: 94d0f2908aff8c0449cee08305550642, type: 3}
   m_img: {fileID: 463592595738571491}
 --- !u!1 &5217987978982673182
 GameObject:

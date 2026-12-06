@@ -25,6 +25,10 @@ public class UnitController : MonoBehaviour {
 	[SerializeField] private float m_damageBaseRate;
 	[SerializeField] private AnimationCurve m_damageRatePerPerson;
 
+	[SerializeField] private float m_power;
+	[SerializeField] private float m_maxPower;
+	public float Power => m_power;
+
 	private Vector2 m_averagePosition;
 
 	[SerializeField] private float m_loseInterestTime = 1;
@@ -95,6 +99,14 @@ public class UnitController : MonoBehaviour {
 			RemoveFromHorde(m_peopleUnderControl[Random.Range(0, m_peopleUnderControl.Count)]);
 			m_timeSinceLastAttack = 0;
 		}
+	}
+
+	public void FuelPower(float power) {
+		float val = power * m_peopleUnderControl.Count;
+		m_power += val;
+		m_power = Mathf.Clamp(m_power, 0, m_maxPower);
+		Game.PlayerHUD.BeatBar.SetFill(val);
+		Game.PlayerHUD.BeatBar.Bop(val);
 	}
 
 	public void AddToHorde(Person person) {
