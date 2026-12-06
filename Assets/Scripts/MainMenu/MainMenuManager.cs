@@ -29,13 +29,17 @@ public class MainMenuManager : MonoBehaviour {
 	}
 
 
-	void LoadGameScene() {
+	public void LoadGameScene() {
 		m_audioClip.Play(transform.position);
 		SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
 	}
 
 	public void SwapCreditsVisibility() {
 		m_creditsScreen.SetActive(!m_creditsScreen.activeSelf);
+	}
+
+	public void QuitGane() {
+		Application.Quit();
 	}
 
 
