@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -9,16 +11,45 @@ public class Player : MonoBehaviour {
 	[SerializeField] private Rigidbody2D m_playerRigidbody;
 
 	public  Rigidbody2D PlayerRigidbody => m_playerRigidbody;
+	private CircleCollider2D m_playerRangeCollider;
 
 	private void Start() {
 		m_playerRigidbody.gravityScale = 0;
 		m_playerInput = Game.PlayerInput;
+
+		Game.ComboManager.eventOnCommand.AddListener(command => DoAttack(command));
 	}
 
-	private void Update() {
-		if(Keyboard.current?.spaceKey.wasPressedThisFrame ?? false) {
-			Game.UnitController.BeginAttack(GameObject.FindFirstObjectByType<BreakableObject>());
+	/*private void Update() {
+
+	}*/
+
+	private void DoAttack(Command command) {
+		if (command.resultCommand == Command.CommandName.Attack) {
+			Game.UnitController.BeginAttack(GetClosestObject());
 		}
+	}
+
+	private BreakableObject GetClosestObject() {
+		BreakableObject closestObj = null;
+		float minDist = float.MaxValue;
+
+		List<Collider2D> colliding = new List<Collider2D>();
+		m_playerRangeCollider.GetContacts(new ContactFilter2D().NoFilter(), colliding);
+		foreach (var obj in colliding.Select(obj => obj.gameObject.GetComponent<BreakableObject>()).Where(obj => obj != null)) {
+			float currDust = Vector2.Distance(PlayerRigidbody.position, obj.transform.position);
+
+			if (closestObj == null) {
+				closestObj = obj;
+				minDist = currDust;
+			} else {
+				if (currDust < minDist) {
+					closestObj = obj;
+					minDist = currDust;
+				}
+			}
+		}
+		return closestObj;
 	}
 
 	private void FixedUpdate() {

@@ -40,6 +40,8 @@ public class ComboManager : MonoBehaviour
 		Game.PlayerInput.eventCommandRight.AddListener(() => OnCommandPressed(InputDirection.Right));
 		Game.PlayerInput.eventCommandUp.AddListener(() => OnCommandPressed(InputDirection.Up));
 		Game.PlayerInput.eventCommandDown.AddListener(() => OnCommandPressed(InputDirection.Down));
+
+		eventOnCommand.AddListener((Command command) => ExecuteCommand(command));
 	}
 
 	private void OnCommandPressed(InputDirection direction) {
@@ -47,7 +49,7 @@ public class ComboManager : MonoBehaviour
 		if (m_beatManager.IsOnTime() && m_lastPlayedBeat != m_beatManager.CurrentBeat) {
 			m_currentCombo.Add(direction);
 			//Debug.Log(direction);
-			if (m_currentCombo.Count == 5) {
+			if (m_currentCombo.Count == 4) {
 				EvaluateCombo();
 			}
 
@@ -97,6 +99,17 @@ public class ComboManager : MonoBehaviour
 			if (m_missedBeats >= m_beatMissMargin) {
 				DropCombo();
 			}
+		}
+	}
+
+	private void ExecuteCommand(Command command) {
+		switch (command.resultCommand) {
+			case Command.CommandName.Attack:
+
+				break;
+			case Command.CommandName.Gather:
+
+				break;
 		}
 	}
 }

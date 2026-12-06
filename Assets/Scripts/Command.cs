@@ -14,7 +14,7 @@ public class Command : ScriptableObject {
 	public CommandName resultCommand;
 
 	public bool EvaluateCommand(List<ComboManager.InputDirection> inputList) {
-		if (m_requiredCombo.Count != 5) {
+		if (m_requiredCombo.Count != 4) {
 			Debug.LogError("Command required combo count is 4");
 		}
 		return inputList.SequenceEqual(m_requiredCombo);
