@@ -51,14 +51,14 @@ public class BreakableObject : MonoBehaviour {
 		m_commandTarget.enabled = false;
 	}
 
-	protected virtual void HitEffect() {
+	protected virtual void HitEffect(float scale = 1f) {
 		LMotion.Create(0.0f, 1.0f, 0.06f)
 			.WithLoops(2, LoopType.Yoyo)
 			.Bind(x => {
 				m_material.SetFloat("_FlashFactor", x);
 			});
 
-		LMotion.Create(1.0f, 1.1f, 0.06f)
+		LMotion.Create(1.0f, 1.1f * scale, 0.06f)
 			.WithLoops(2, LoopType.Yoyo)
 			.Bind(x => {
 				m_spriteRenderer.transform.localScale = m_orgScale * x;
@@ -66,6 +66,12 @@ public class BreakableObject : MonoBehaviour {
 	}
 
 	public void Provoke(Player player) {
+		LMotion.Create(1.0f, 1.3f, 0.1f)
+			.WithLoops(2, LoopType.Yoyo)
+			.Bind(x => {
+				m_spriteRenderer.transform.localScale = m_orgScale * x;
+			});
+
 		player.DoAttack(this);
 	}
 }
