@@ -7,7 +7,7 @@ public class Player : MonoBehaviour {
 	[SerializeField] private float m_moveSpeed;
 	[SerializeField] private Rigidbody2D m_playerRigidbody;
 
-	private  Rigidbody2D PlayerRigidbody => m_playerRigidbody;
+	public  Rigidbody2D PlayerRigidbody => m_playerRigidbody;
 
 	private void Start() {
 		m_playerRigidbody.gravityScale = 0;
