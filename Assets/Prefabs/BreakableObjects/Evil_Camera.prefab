@@ -724,6 +724,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BreakableObject
   m_healthBar: {fileID: 8303626669158419695}
   m_maxHealth: 200
+  m_maxAttackRange: 4
   m_currentHealth: 0
   m_isDestroyed: 0
   m_spriteRenderer: {fileID: 7188888989536320648}

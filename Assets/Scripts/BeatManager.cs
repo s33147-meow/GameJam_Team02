@@ -46,12 +46,10 @@ public class BeatManager : MonoBehaviour {
 	private void Start() {
 		GameStart();
 
-#if UNITY_EDITOR
 		Game.PlayerInput.eventCommandDown.AddListener(TestClk);
 		Game.PlayerInput.eventCommandUp.AddListener(TestClk);
 		Game.PlayerInput.eventCommandLeft.AddListener(TestClk);
 		Game.PlayerInput.eventCommandRight.AddListener(TestClk);
-#endif
 	}
 
 	private void TestClk() {

@@ -57,6 +57,7 @@ MonoBehaviour:
   m_player: {fileID: 0}
   m_unitController: {fileID: 8415070412674112451}
   m_musicManager: {fileID: 437298346057250777}
+  m_playerHUD: {fileID: 0}
 --- !u!114 &636319826603812067
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -142,11 +143,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 856eac6a801a20d4084fd11b0632d5b6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ComboManager
-  m_beatMissMargin: 0
+  m_beatMissMargin: 6
   m_missedBeats: 0
-  m_allCommands:
-  - {fileID: 11400000, guid: 2d4291948cc8b444b85c140bff82781f, type: 2}
-  - {fileID: 11400000, guid: 764159ed9782a674484e3f55edb481ba, type: 2}
+  m_forgivinessFactor: 0.6
+  upIcon: {fileID: 5635105361348811957, guid: e40005c97b476ba44ad12f8bdada93cd, type: 3}
+  downIcon: {fileID: -2938970880757876879, guid: e40005c97b476ba44ad12f8bdada93cd, type: 3}
+  leftIcon: {fileID: 67926103340967526, guid: e40005c97b476ba44ad12f8bdada93cd, type: 3}
+  rightIcon: {fileID: -2429919002490121231, guid: e40005c97b476ba44ad12f8bdada93cd, type: 3}
+  pauseIcon: {fileID: 1514199170, guid: e40005c97b476ba44ad12f8bdada93cd, type: 3}
   eventOnCommand:
     m_PersistentCalls:
       m_Calls: []
@@ -276,6 +280,7 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+  m_loseInterestTime: 10
 --- !u!1 &8460242113289868030
 GameObject:
   m_ObjectHideFlags: 0
@@ -335,11 +340,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4403243548843180786, guid: 4e5e014809a88bac485df0b6e3f9ff57, type: 3}
       propertyPath: m_okWindow
-      value: 0.601
+      value: 0.728
+      objectReference: {fileID: 0}
+    - target: {fileID: 4403243548843180786, guid: 4e5e014809a88bac485df0b6e3f9ff57, type: 3}
+      propertyPath: m_timeOffset
+      value: 0.012
       objectReference: {fileID: 0}
     - target: {fileID: 4403243548843180786, guid: 4e5e014809a88bac485df0b6e3f9ff57, type: 3}
       propertyPath: m_perfectWindow
-      value: 0.317
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 4403243548843180786, guid: 4e5e014809a88bac485df0b6e3f9ff57, type: 3}
       propertyPath: m_beatVisualizerCurve.m_Curve.Array.size
