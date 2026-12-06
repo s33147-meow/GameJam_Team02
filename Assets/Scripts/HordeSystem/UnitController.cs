@@ -84,7 +84,7 @@ public class UnitController : MonoBehaviour {
 			case HordeState.Attacking: {
 				Game.MusicManager.m_musicFactor = Mathf.Lerp(Game.MusicManager.m_musicFactor, 1f, Time.deltaTime);
 				if(m_attacked != null && !m_attacked.IsDestroyed) {
-					if(Vector2.Distance(m_averagePosition, m_attacked.transform.position) < m_attacked.MaxAttackRange) {
+					if(Vector2.Distance(m_averagePosition, m_attacked.transform.position) < m_attacked.MaxAttackRange * 3f) {
 						m_attackTime -= Time.fixedDeltaTime;
 
 						if(Game.BeatManager.CurrentBeat != m_lastBeat) {
