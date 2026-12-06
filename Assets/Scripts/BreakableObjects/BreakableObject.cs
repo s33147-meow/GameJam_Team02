@@ -40,10 +40,15 @@ public class BreakableObject : MonoBehaviour {
 	}
 
 	protected virtual void HitEffect() {
-		LMotion.Create(0.0f, 1.0f, 0.02f)
+		LMotion.Create(0.0f, 1.0f, 0.06f)
 			.WithLoops(2, LoopType.Yoyo)
 			.Bind(x => {
 				m_material.SetFloat("_FlashFactor", x);
+			});
+
+		LMotion.Create(1.0f, 1.1f, 0.06f)
+			.WithLoops(2, LoopType.Yoyo)
+			.Bind(x => {
 				spriteRenderer.transform.localScale = m_orgScale * x;
 			});
 		// LMotion.Create(0.0f, 1.0f, 0.02f).WithOnComplete
