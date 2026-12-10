@@ -280,6 +280,7 @@ MonoBehaviour:
   m_currentHealth: 0
   m_isDestroyed: 0
   m_spriteRenderer: {fileID: 6035853950722483496}
+  m_power: 10
   m_commandTarget: {fileID: 3258384603139065664}
   m_evilSprite: {fileID: -7993822190810703693, guid: 664017729b4f9e846aa7c35fa6a9b178, type: 3}
   m_brokenSprite: {fileID: 4020291051608923345, guid: 664017729b4f9e846aa7c35fa6a9b178, type: 3}
@@ -987,7 +988,7 @@ Canvas:
   m_VertexColorAlwaysGammaSpace: 0
   m_AdditionalShaderChannelsFlag: 0
   m_UpdateRectTransformForStandalone: 0
-  m_SortingLayerID: 0
+  m_SortingLayerID: -996671623
   m_SortingOrder: 0
   m_TargetDisplay: 0
 --- !u!114 &6275780210436767785
