@@ -13,6 +13,7 @@ public class UnitController : MonoBehaviour {
 
 	[SerializeField] private GridController m_gridController;
 	[SerializeField] private List<Person> m_peopleUnderControl = new List<Person>();
+	public int HordeSize => m_peopleUnderControl.Count;
 	[SerializeField, ReadOnly] private HordeState m_state;
 	[SerializeField] private float m_rebuildInterval;
 	private float m_untilNextRebuild;
@@ -60,7 +61,7 @@ public class UnitController : MonoBehaviour {
 			m_averagePosition += (Vector2)person.transform.position;
 		}
 
-		m_averagePosition /= m_peopleUnderControl.Count;
+		m_averagePosition /= HordeSize;
 
 	}
 
@@ -89,10 +90,10 @@ public class UnitController : MonoBehaviour {
 
 						if(Game.BeatManager.CurrentBeat != m_lastBeat) {
 							m_attacked.TakeDamage(
-								m_damageBase + m_peopleUnderControl.Count * m_damagePerPerson
+								m_damageBase + HordeSize * m_damagePerPerson
 							);
 							m_lastBeat = Game.BeatManager.CurrentBeat;
-							m_attackTime = 1f / (m_damageBaseRate * m_damageRatePerPerson.Evaluate(m_peopleUnderControl.Count));
+							m_attackTime = 1f / (m_damageBaseRate * m_damageRatePerPerson.Evaluate(HordeSize));
 						}
 					}
 
@@ -109,7 +110,7 @@ public class UnitController : MonoBehaviour {
 		if(m_power <= 0) {
 			m_power = 0;
 
-			if(m_peopleUnderControl.Count == 0) {
+			if(HordeSize == 0) {
 				m_endScreen.SetActive(true);
 			}
 		} else {
@@ -117,7 +118,7 @@ public class UnitController : MonoBehaviour {
 		}
 
 		if(m_timeSinceLastAttack >= m_loseInterestTime && m_power <= 0) {
-			RemoveFromHorde(m_peopleUnderControl[Random.Range(0, m_peopleUnderControl.Count)]);
+			RemoveFromHorde(m_peopleUnderControl[Random.Range(0, HordeSize)]);
 			m_timeSinceLastAttack = 0;
 		}
 
@@ -125,7 +126,7 @@ public class UnitController : MonoBehaviour {
 	}
 
 	public void FuelPower(float power) {
-		float val = power * m_peopleUnderControl.Count * m_powerPerUnit;
+		float val = power * HordeSize * m_powerPerUnit;
 		m_power += val;
 		m_power = Mathf.Clamp(m_power, 0, m_maxPower);
 		Game.PlayerHUD.BeatBar.SetFill(m_power / m_maxPower);

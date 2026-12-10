@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 552367303116851283}
   - component: {fileID: 7599176788423267366}
   - component: {fileID: 3970815978327779896}
+  - component: {fileID: 5925601885410429055}
   m_Layer: 0
   m_Name: Camera
   m_TagString: MainCamera
@@ -58,7 +59,7 @@ MonoBehaviour:
     CustomLookAtTarget: 0
   Lens:
     FieldOfView: 34
-    OrthographicSize: 7
+    OrthographicSize: 5.5
     NearClipPlane: 0.3
     FarClipPlane: 1000
     Dutch: 0
@@ -102,6 +103,22 @@ MonoBehaviour:
     CameraRadius: 0.2
     DampingIntoCollision: 0
     DampingFromCollision: 0.5
+--- !u!114 &5925601885410429055
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3071047006738309463}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5c04b58c2ae5944682f906b4801279e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerCamera
+  m_camera: {fileID: 7599176788423267366}
+  m_baseSize: 5
+  m_maxSize: 10
+  m_peoplePerUnit: 50
 --- !u!1 &4791474045652490463
 GameObject:
   m_ObjectHideFlags: 0
@@ -238,7 +255,7 @@ Camera:
   far clip plane: 1000
   field of view: 34
   orthographic: 1
-  orthographic size: 7
+  orthographic size: 5.5
   m_Depth: 0
   m_CullingMask:
     serializedVersion: 2
