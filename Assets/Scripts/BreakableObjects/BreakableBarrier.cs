@@ -8,5 +8,6 @@ public class BreakableBarrier : BreakableObject
 	    base.DestroyObject();
 	    m_collider.enabled = false;
 	    Game.UnitController.EnableDrain();
+	    gameObject.layer = LayerMask.NameToLayer("Enemy");
     }
 }
