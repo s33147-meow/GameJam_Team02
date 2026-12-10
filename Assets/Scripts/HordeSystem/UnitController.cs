@@ -138,7 +138,6 @@ public class UnitController : MonoBehaviour {
 			HordeState.Following => Person.PersonState.Following,
 			_ => Person.PersonState.Calm
 		});
-		m_enableDrain = true;
 
 		m_peopleUnderControl.Add(person);
 	}
@@ -187,5 +186,9 @@ public class UnitController : MonoBehaviour {
 		}
 
 		if(s != null) s.DrawFlowField();
+	}
+
+	public void EnableDrain() {
+		m_enableDrain = true;
 	}
 }

@@ -7,5 +7,6 @@ public class BreakableBarrier : BreakableObject
     protected override void DestroyObject() {
 	    base.DestroyObject();
 	    m_collider.enabled = false;
+	    Game.UnitController.EnableDrain();
     }
 }

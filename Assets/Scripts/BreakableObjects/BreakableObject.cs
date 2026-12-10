@@ -52,6 +52,7 @@ public class BreakableObject : MonoBehaviour {
 		m_healthBar.gameObject.SetActive(false);
 		m_spriteRenderer.sprite = m_brokenSprite;
 		m_commandTarget.enabled = false;
+		gameObject.layer = LayerMask.NameToLayer("Wall");
 
 		Game.UnitController.FuelPower(m_power);
 	}
